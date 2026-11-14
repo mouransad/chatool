@@ -521,6 +521,38 @@ Human docs: [docs/packages/ui.md](../../docs/packages/ui.md).
   travel through `MenuSurfaceContext`, not CSS. Never add key handlers, roles,
   `aria-checked` or `tabIndex` to items by hand, never fork the overlay
   presence / top-layer helpers, and keep class strings literal.
+- **Dialog family lives in `src/dialogs/`.** Published subpath: `./dialog`
+  (source `src/dialogs/dialog/`), shipping `Dialog` (default) +
+  `DialogTrigger`, `DialogContent`, `DialogIcon`, `DialogHeadline`,
+  `DialogHeader`, `DialogBody`, `DialogSupportingText`, `DialogActions`,
+  `DialogAction`, `DialogClose`, `DialogCloseButton`, `DialogForm`,
+  `DialogHost`, `dialog` / `createDialogStore` (imperative `confirm` / `alert` /
+  `show`) and `useDialog` — MD3 basic / full-screen / adaptive dialogs. Every
+  number / role / spring and its source (m3.material.io, Compose
+  `AlertDialog.kt` + `DialogTokens`, Material Web `md-dialog` +
+  `md-comp-dialog` / `md-comp-full-screen-dialog`, MDC-Android's Expressive
+  layout, spec art) is in `src/dialogs/config.ts`. A **client component**:
+  `"use client"` on every view, hook, `dialog-context.ts` and the barrel
+  (`dialog-store.ts`, `*.types.ts`, `*.variants.ts`, `dialog-close-icon.tsx`
+  are pure; one `tsdown` entry, no internal islands). It is a **native
+  `<dialog>` opened with `showModal()`** — the top layer, browser-made
+  inertness, Escape / back as the native `cancel` event (fires only when no
+  inner overlay consumed the key, so tooltips / menus inside close first) — so
+  never add a portal, `z-index`, focus trap library, Radix `Dialog` or a
+  document Escape listener. `use-logic.ts` owns the life cycle (show → flush →
+  `data-state="open"` → initial focus; close → `data-state="closed"` → wait for
+  `getAnimations({ subtree: true })` → `close(returnValue)` → unlock → return
+  focus), the scrim press (down **and** up on the scrim), Tab cycling, `form
+method="dialog"` submits, and reconciling a dialog the browser closed itself.
+  The `<dialog>` is a viewport-sized transparent **layer**; the scrim is our own
+  element (animatable everywhere); the painted container is the surface's
+  `::before` (so it can grow 35% → 100% without squashing content), the parts
+  sit in the clipping `dialog-container`. Spacing is CSS from sibling / `:has`
+  selectors on `data-slot`s and the `--_dl-pad` / `--_dl-gap` density locals —
+  keep `data-slot` names stable. `adaptive` resolves through
+  `matchMedia("(width < 600px)")` in JS (parts read `layout` from context).
+  Page scroll lock is the shared `overlays/scroll-lock.ts` (a counter); focus
+  helpers come from `overlays/focus.ts`. Keep class strings literal.
 - **Shared family config lives in one file, `src/buttons/config.ts`** (the XS–XL
   size scale, the shape/press-morph corners, and the class fragments — base /
   state layer / focus ring / disabled), plus `src/buttons/spinner.tsx` (the loading

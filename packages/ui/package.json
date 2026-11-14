@@ -250,6 +250,16 @@
         "types": "./dist/menu.d.cts",
         "default": "./dist/menu.cjs"
       }
+    },
+    "./dialog": {
+      "import": {
+        "types": "./dist/dialog.d.mts",
+        "default": "./dist/dialog.mjs"
+      },
+      "require": {
+        "types": "./dist/dialog.d.cts",
+        "default": "./dist/dialog.cjs"
+      }
     }
   },
   "scripts": {

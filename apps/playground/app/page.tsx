@@ -22,6 +22,11 @@ import { ChipFilterSet, ChipInputSet } from "./components/chip-demo";
 import { TabsBadgeInbox, TabsSwipeable } from "./components/tabs-demo";
 import { MenuSelectionDemo } from "./components/menu-demo";
 import {
+  DialogAsyncDemo,
+  DialogFullScreenDemo,
+  DialogImperativeDemo,
+} from "./components/dialog-demo";
+import {
   ListMultiSelect,
   ListReorder,
   ListSingleSelect,
@@ -49,6 +54,15 @@ import Menu, {
   MenuItem,
   MenuTrigger,
 } from "@chatool/ui/menu";
+import Dialog, {
+  DialogAction,
+  DialogActions,
+  DialogContent,
+  DialogHeadline,
+  DialogIcon,
+  DialogSupportingText,
+  DialogTrigger,
+} from "@chatool/ui/dialog";
 import ShareOutlined from "@chatool/icons/ShareOutlined";
 import CalendarTodayOutlined from "@chatool/icons/CalendarTodayOutlined";
 import LocationOnOutlined from "@chatool/icons/LocationOnOutlined";
@@ -1577,6 +1591,47 @@ export default function Home() {
             <MenuItem>Rename</MenuItem>
           </MenuContent>
         </ContextMenu>
+      </Section>
+
+      {/* @chatool/ui/dialog — declarative parts straight from this Server Component */}
+      <Section
+        title="Dialog — MD3 (native <dialog>, top layer)"
+        hint="Basic dialogs are alertdialogs; focus lands on the first action, Tab cycles, Escape / scrim close, focus returns to the trigger."
+      >
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="tonal">Basic dialog</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogIcon>
+              <DeleteOutlined />
+            </DialogIcon>
+            <DialogHeadline>Permanently delete?</DialogHeadline>
+            <DialogSupportingText>
+              Deleting the selected messages will also remove them from all
+              synced devices.
+            </DialogSupportingText>
+            <DialogActions>
+              <DialogAction>Cancel</DialogAction>
+              <DialogAction value="delete">Delete</DialogAction>
+            </DialogActions>
+          </DialogContent>
+        </Dialog>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="outlined">Bottom-end (compact)</Button>
+          </DialogTrigger>
+          <DialogContent
+            position="bottom-end"
+            density="compact"
+            headline="Positioned dialog"
+            supportingText="56dp from the window edges on medium+ windows."
+            actions={<DialogAction>Close</DialogAction>}
+          />
+        </Dialog>
+        <DialogAsyncDemo />
+        <DialogFullScreenDemo />
+        <DialogImperativeDemo />
       </Section>
 
       {/* @chatool/icons */}

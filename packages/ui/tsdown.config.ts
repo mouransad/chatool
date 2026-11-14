@@ -95,6 +95,15 @@ export default defineChatoolConfig({
     // subpath; its external client piece is the shared `ripple` island, and
     // the overlay helpers (`top-layer`, `use-presence`, `MOTION`) are inlined.
     menu: "src/menus/menu/index.tsx",
+    // The dialog family (`src/dialogs/`). `./dialog` is a client component
+    // (a native `<dialog>` opened with `showModal()`; the root owns the open
+    // state): the directive sits on every view, hook, the context and the
+    // entry barrel. `Dialog`, every part, `DialogHost`, `dialog` (the
+    // imperative confirm / alert / show) and `useDialog` ship on the same
+    // subpath; its external client pieces are the shared `ripple` island and
+    // the tooltip, and the overlay helpers (`focus`, `scroll-lock`) are
+    // inlined.
+    dialog: "src/dialogs/dialog/index.tsx",
     // INTERNAL chunk (no `exports` entry — not a public subpath). The press
     // ripple is the button family's only `"use client"` module; giving it its
     // own entry guarantees the directive is preserved as a distinct client
