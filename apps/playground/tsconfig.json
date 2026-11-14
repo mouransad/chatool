@@ -74,6 +74,7 @@
         "../../packages/ui/src/snackbars/snackbar/index.tsx"
       ],
       "@chatool/ui/list": ["../../packages/ui/src/lists/list/index.tsx"],
+      "@chatool/ui/menu": ["../../packages/ui/src/menus/menu/index.tsx"],
       "@chatool/icons/*": ["../../packages/icons/src/*.tsx"]
     }
   },

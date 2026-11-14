@@ -240,6 +240,16 @@
         "types": "./dist/list.d.cts",
         "default": "./dist/list.cjs"
       }
+    },
+    "./menu": {
+      "import": {
+        "types": "./dist/menu.d.mts",
+        "default": "./dist/menu.mjs"
+      },
+      "require": {
+        "types": "./dist/menu.d.cts",
+        "default": "./dist/menu.cjs"
+      }
     }
   },
   "scripts": {

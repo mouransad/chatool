@@ -20,6 +20,7 @@ import { RichTooltipStateDemo } from "./components/rich-tooltip-demo";
 import { FabCollapseOnScroll, FabShowHide } from "./components/fab-demo";
 import { ChipFilterSet, ChipInputSet } from "./components/chip-demo";
 import { TabsBadgeInbox, TabsSwipeable } from "./components/tabs-demo";
+import { MenuSelectionDemo } from "./components/menu-demo";
 import {
   ListMultiSelect,
   ListReorder,
@@ -39,6 +40,16 @@ import TextField from "@chatool/ui/text-field";
 import Chip from "@chatool/ui/chip";
 import ChipSet from "@chatool/ui/chip-set";
 import Tabs, { Tab, TabList, TabPanel, TabPanels } from "@chatool/ui/tabs";
+import Menu, {
+  ContextMenu,
+  ContextMenuTrigger,
+  MenuContent,
+  MenuDivider,
+  MenuGroup,
+  MenuItem,
+  MenuTrigger,
+} from "@chatool/ui/menu";
+import ShareOutlined from "@chatool/icons/ShareOutlined";
 import CalendarTodayOutlined from "@chatool/icons/CalendarTodayOutlined";
 import LocationOnOutlined from "@chatool/icons/LocationOnOutlined";
 import StarOutlined from "@chatool/icons/StarOutlined";
@@ -1513,6 +1524,59 @@ export default function Home() {
         <ListSingleSelect />
         <ListMultiSelect />
         <ListReorder />
+      </Section>
+
+      {/* @chatool/ui/menu — rendered straight from this Server Component */}
+      <Section
+        title="Menu — MD3 Expressive (Radix DropdownMenu / ContextMenu)"
+        hint="Trigger keeps a pressed state; ↑↓ wrap, letters jump, → submenu, Escape closes. Disabled items stay focusable (MD3)."
+      >
+        <Menu>
+          <MenuTrigger asChild>
+            <IconButton aria-label="More options">
+              <MoreVertRounded />
+            </IconButton>
+          </MenuTrigger>
+          <MenuContent>
+            <MenuItem
+              leadingIcon={<ContentCopyOutlined />}
+              trailingText="⌘C"
+              aria-keyshortcuts="Meta+C"
+            >
+              Copy
+            </MenuItem>
+            <MenuItem leadingIcon={<ShareOutlined />}>Share</MenuItem>
+            <MenuItem leadingIcon={<UndoOutlined />} disabled>
+              Undo
+            </MenuItem>
+            <MenuDivider />
+            <MenuItem leadingIcon={<DeleteOutlined />}>Delete</MenuItem>
+          </MenuContent>
+        </Menu>
+        <Menu>
+          <MenuTrigger asChild>
+            <Button variant="outlined">Grouped</Button>
+          </MenuTrigger>
+          <MenuContent layout="grouped">
+            <MenuGroup label="Edit">
+              <MenuItem leadingIcon={<ContentCopyOutlined />}>Copy</MenuItem>
+              <MenuItem leadingIcon={<ShareOutlined />}>Share</MenuItem>
+            </MenuGroup>
+            <MenuGroup variant="vibrant">
+              <MenuItem leadingIcon={<DeleteOutlined />}>Delete</MenuItem>
+            </MenuGroup>
+          </MenuContent>
+        </Menu>
+        <MenuSelectionDemo />
+        <ContextMenu>
+          <ContextMenuTrigger className="h-12 px-4 flex items-center rounded-md border border-dashed border-outline text-body-medium text-on-surface-variant">
+            Right-click me
+          </ContextMenuTrigger>
+          <MenuContent>
+            <MenuItem>Open</MenuItem>
+            <MenuItem>Rename</MenuItem>
+          </MenuContent>
+        </ContextMenu>
       </Section>
 
       {/* @chatool/icons */}

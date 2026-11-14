@@ -482,6 +482,45 @@ Human docs: [docs/packages/ui.md](../../docs/packages/ui.md).
   `[data-slot=ripple]` (the shared `Ripple` now carries that slot). Never set
   roles, `tabIndex`, `aria-selected` or key handlers on rows by hand, and never
   move rows yourself during a reorder.
+- **Menu family lives in `src/menus/`.** Published subpath: `./menu` (source
+  `src/menus/menu/`), shipping `Menu` (default) + `ContextMenu`, `MenuTrigger`,
+  `ContextMenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`,
+  `MenuRadioGroup`, `MenuRadioItem`, `MenuGroup`, `MenuLabel`, `MenuDivider`,
+  `MenuSub`, `MenuSubTrigger`, `MenuSubContent` — the MD3 **Expressive**
+  vertical menu (standard / vibrant, standard / grouped layout, density, the
+  selected shape + color morph, the active / inactive submenu shape morph) on
+  **Radix `DropdownMenu` / `ContextMenu`**. Every number / role / spring and its
+  source (m3.material.io, Compose `Menu.kt` / `MenuDefaults.kt` +
+  `SegmentedMenuTokens` / `StandardMenuTokens` / `VibrantMenuTokens`, Material
+  Web `md-comp-menus*`, sampled spec art) is in `src/menus/config.ts`. A
+  **client component**: `"use client"` on every view, hook, `menu-context.ts`
+  and the `index.tsx` barrel (one `tsdown` entry, no internal islands; the
+  shared `ripple` and the overlay helpers `top-layer` / `use-presence` /
+  `MOTION` are reused). Both roots provide `MenuRootContext` (`kind`); every
+  part renders through `primitives(kind)` (the Radix namespace), so all parts
+  work under both roots — keep new parts kind-agnostic. Checkbox / radio items
+  are **Radix `Item`s with our own state** (`role`, `aria-checked`,
+  `data-state`, `useControllableState`, `MenuRadioContext`), not Radix's
+  `CheckboxItem` / `RadioItem`, so MD3's **focusable disabled** items
+  (`focusableWhenDisabled`, default) can be `aria-disabled` without Radix's
+  `disabled` (which would skip them): `use-item.ts` cancels their selection /
+  click and `MenuSub` refuses to open for a disabled trigger. Only spread
+  `aria-disabled` / `data-disabled` when soft (an explicit `undefined`
+  overrides Radix's own). Popups are rendered with Radix `forceMount` and
+  mounted by `use-popup.ts` (the overlay `usePresence`, a frame + timeout before
+  `data-presence="open"`, the wrapper promoted to the top layer as a
+  `popover="manual"`, `data-visited` on focus / pointer, immediate focus return
+  to the trigger). All visuals are CSS: inherited `--_mn-*` surface locals (per
+  `variant`, set on the content and re-set by a `MenuGroup variant`), item
+  `--_mi-*` priority chains (selected = `data-selected` / `aria-checked`
+  true|mixed; disabled = `data-disabled` / `aria-disabled`), first / last item
+  corners via `:nth-child(1 of [data-menu-item])` per parent, the leading slot
+  width `--_mi-lx` (the expanding check), and the inactive corner
+  `--_mn-r-inact` from `[data-visited]:not(:focus-within)`. Submenus are
+  portalled out of the parent's DOM, so their defaults (variant / density)
+  travel through `MenuSurfaceContext`, not CSS. Never add key handlers, roles,
+  `aria-checked` or `tabIndex` to items by hand, never fork the overlay
+  presence / top-layer helpers, and keep class strings literal.
 - **Shared family config lives in one file, `src/buttons/config.ts`** (the XS–XL
   size scale, the shape/press-morph corners, and the class fragments — base /
   state layer / focus ring / disabled), plus `src/buttons/spinner.tsx` (the loading

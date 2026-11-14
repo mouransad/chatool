@@ -88,6 +88,13 @@ export default defineChatoolConfig({
     // over the `list-root` client island (internal entry below), so a static
     // list renders in an RSC with no client code beyond the ripple.
     list: "src/lists/list/index.tsx",
+    // The menu family (`src/menus/`). `./menu` is a client component (it is
+    // built on Radix `DropdownMenu` / `ContextMenu` and owns open / checked
+    // state): the directive sits on every view, hook, the context and the
+    // entry barrel. `Menu`, `ContextMenu` and every part ship on the same
+    // subpath; its external client piece is the shared `ripple` island, and
+    // the overlay helpers (`top-layer`, `use-presence`, `MOTION`) are inlined.
+    menu: "src/menus/menu/index.tsx",
     // INTERNAL chunk (no `exports` entry — not a public subpath). The press
     // ripple is the button family's only `"use client"` module; giving it its
     // own entry guarantees the directive is preserved as a distinct client

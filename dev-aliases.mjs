@@ -105,6 +105,7 @@ export const sourceAliases = {
     "index.tsx",
   ),
   "@chatool/ui/list": pkg("ui", "src", "lists", "list", "index.tsx"),
+  "@chatool/ui/menu": pkg("ui", "src", "menus", "menu", "index.tsx"),
   // add one line per new @chatool/ui component subpath
 };
 

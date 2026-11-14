@@ -34,31 +34,32 @@ stay minimal. `Button` is **Server-Component-safe** (it carries no `"use client"
 its only client part is the press ripple, a separate island (see
 [Accessibility & rendering](#accessibility--rendering)).
 
-| Subpath                         | Exports                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@chatool/ui/button`            | `Button` (also `default`), `buttonVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `@chatool/ui/icon-button`       | `IconButton` (also `default`), `iconButtonVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `@chatool/ui/button-group`      | `ButtonGroup` (also `default`), `buttonGroupVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `@chatool/ui/fab`               | `Fab` (also `default`), `fabVariants`; types `FabProps`, `FabSize`, `FabColor`, `FabElevation`, `FabPlacement`, `FabWindowClass`, `FabResponsive`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `@chatool/ui/loading-indicator` | `LoadingIndicator` (also `default`), `loadingIndicatorVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `@chatool/ui/linear-progress`   | `LinearProgress` (also `default`), `linearProgressVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `@chatool/ui/circular-progress` | `CircularProgress` (also `default`), `circularProgressVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `@chatool/ui/divider`           | `Divider` (also `default`), `dividerVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `@chatool/ui/badge`             | `Badge` (also `default`), `badgeVariants`, `badgeAnchorVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `@chatool/ui/checkbox`          | `Checkbox` (also `default`), `checkboxVariants`, `checkboxFieldVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `@chatool/ui/radio`             | `Radio` (also `default`), `radioVariants`, `radioFieldVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `@chatool/ui/radio-group`       | `RadioGroup` (also `default`), `radioGroupVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `@chatool/ui/switch`            | `Switch` (also `default`), `switchVariants`, `switchFieldVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `@chatool/ui/slider`            | `Slider` (also `default`), `RangeSlider`, `sliderVariants`; types `SliderProps`, `RangeSliderProps`, `SliderSharedProps`, `SliderClassNames`, `SliderSize`, `SliderOrientation`, `SliderValueIndicator`, `SliderFormat`, `SliderIcon`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `@chatool/ui/card`              | `Card` (also `default`) + `CardMedia`, `CardHeader`, `CardContent`, `CardHeadline`, `CardSubhead`, `CardSupportingText`, `CardActions`, `CardPrimaryAction`; `cardVariants`, `cardMediaVariants`, `cardHeadlineVariants`, `cardActionsVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `@chatool/ui/tooltip`           | `Tooltip` (also `default`) + `TooltipProvider`, `TooltipAction`; `tooltipVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `@chatool/ui/rich-tooltip`      | `RichTooltip` (also `default`) + `RichTooltipTrigger`, `RichTooltipContent`, `RichTooltipSubhead`, `RichTooltipSupportingText`, `RichTooltipActions`, `RichTooltipAction`; `useRichTooltip`, `useRichTooltipState`; `richTooltipVariants`; types `RichTooltipProps`, `RichTooltipTriggerMode`, `RichTooltipAnchor`, `RichTooltipVirtualAnchor`, `RichTooltipCaret`, `RichTooltipState`, `RichTooltipApi`, `RichTooltipOpenChangeReason`, …                                                                                                                                                                                                                                                                                                                     |
-| `@chatool/ui/text-field`        | `TextField` (also `default`), `textFieldVariants`; types `TextFieldProps`, `TextFieldInputProps`, `TextFieldTextareaProps`, `TextFieldLabels`, `TextFieldClassNames`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `@chatool/ui/chip`              | `Chip` (also `default`), `chipVariants`; types `ChipProps`, `ChipVariant`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `@chatool/ui/chip-set`          | `ChipSet` (also `default`), `chipSetVariants`; types `ChipSetProps`, `ChipSetSelectionMode`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `@chatool/ui/tabs`              | `Tabs` (also `default`) + `TabList`, `Tab`, `TabPanels`, `TabPanel`; `tabsVariants`, `tabListVariants`, `tabScrollerVariants`, `tabScrollButtonVariants`, `tabVariants`, `tabContentVariants`, `tabIconVariants`, `tabLabelVariants`, `tabIndicatorVariants`, `tabPanelsVariants`, `tabPanelVariants`; types `TabsProps`, `TabListProps`, `TabProps`, `TabPanelsProps`, `TabPanelProps`, `TabBadge`, `TabsVariant`, `TabsLayout`, `TabsAlignment`, `TabsIconPosition`, `TabsIndicatorMotion`, `TabsActivationMode`, `TabsChangeReason`, `TabsChangeDetails`, `TabPanelsTransition`, `TabListClassNames`, `TabClassNames`                                                                                                                                       |
-| `@chatool/ui/snackbar`          | `Snackbar` (also `default`) + `SnackbarHost`, `SnackbarAction`, `SnackbarDismissAction`; `snackbar()` (global imperative API: `.update`, `.dismiss`, `.clear`, `.promise`, `.queue`), `createSnackbarQueue`, `useSnackbar`; `snackbarVariants`, `snackbarHostVariants`; types `SnackbarProps`, `SnackbarHostProps`, `SnackbarActionProps`, `SnackbarDismissActionProps`, `SnackbarOptions`, `SnackbarData`, `SnackbarHandle`, `SnackbarQueue`, `SnackbarQueueState`, `SnackbarFunction`, `SnackbarDuration`, `SnackbarCloseReason`, `SnackbarStrategy`, `SnackbarSwipeDirection`, `SnackbarPoliteness`, `SnackbarAnchor`, `SnackbarPromiseMessages`                                                                                                            |
-| `@chatool/ui/list`              | `List` (also `default`) + `ListItem`, `ListItemExpandable`, `ListItemIcon`, `ListItemAvatar`, `ListItemImage`, `ListItemVideo`, `ListItemDragHandle`, `ListDivider`; `listVariants`, `listItemVariants`, `listItemIconVariants`, `listItemAvatarVariants`, `listItemImageVariants`, `listItemVideoVariants`, `listItemDragHandleVariants`; types `ListProps`, `ListItemProps`, `ListItemContentProps`, `ListItemClassNames`, `ListItemExpandableProps`, `ListItemIconProps`, `ListItemAvatarProps`, `ListItemImageProps`, `ListItemVideoProps`, `ListItemDragHandleProps`, `ListDividerProps`, `ListVariant`, `ListDensity`, `ListSelectionMode`, `ListNavigation`, `ListItemControlPosition`, `ListItemAlign`, `ListReorderEvent`, `ListReorderAnnouncements` |
+| Subpath                         | Exports                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@chatool/ui/button`            | `Button` (also `default`), `buttonVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `@chatool/ui/icon-button`       | `IconButton` (also `default`), `iconButtonVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `@chatool/ui/button-group`      | `ButtonGroup` (also `default`), `buttonGroupVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `@chatool/ui/fab`               | `Fab` (also `default`), `fabVariants`; types `FabProps`, `FabSize`, `FabColor`, `FabElevation`, `FabPlacement`, `FabWindowClass`, `FabResponsive`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `@chatool/ui/loading-indicator` | `LoadingIndicator` (also `default`), `loadingIndicatorVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `@chatool/ui/linear-progress`   | `LinearProgress` (also `default`), `linearProgressVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `@chatool/ui/circular-progress` | `CircularProgress` (also `default`), `circularProgressVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `@chatool/ui/divider`           | `Divider` (also `default`), `dividerVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `@chatool/ui/badge`             | `Badge` (also `default`), `badgeVariants`, `badgeAnchorVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `@chatool/ui/checkbox`          | `Checkbox` (also `default`), `checkboxVariants`, `checkboxFieldVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `@chatool/ui/radio`             | `Radio` (also `default`), `radioVariants`, `radioFieldVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `@chatool/ui/radio-group`       | `RadioGroup` (also `default`), `radioGroupVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `@chatool/ui/switch`            | `Switch` (also `default`), `switchVariants`, `switchFieldVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `@chatool/ui/slider`            | `Slider` (also `default`), `RangeSlider`, `sliderVariants`; types `SliderProps`, `RangeSliderProps`, `SliderSharedProps`, `SliderClassNames`, `SliderSize`, `SliderOrientation`, `SliderValueIndicator`, `SliderFormat`, `SliderIcon`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `@chatool/ui/card`              | `Card` (also `default`) + `CardMedia`, `CardHeader`, `CardContent`, `CardHeadline`, `CardSubhead`, `CardSupportingText`, `CardActions`, `CardPrimaryAction`; `cardVariants`, `cardMediaVariants`, `cardHeadlineVariants`, `cardActionsVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `@chatool/ui/tooltip`           | `Tooltip` (also `default`) + `TooltipProvider`, `TooltipAction`; `tooltipVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `@chatool/ui/rich-tooltip`      | `RichTooltip` (also `default`) + `RichTooltipTrigger`, `RichTooltipContent`, `RichTooltipSubhead`, `RichTooltipSupportingText`, `RichTooltipActions`, `RichTooltipAction`; `useRichTooltip`, `useRichTooltipState`; `richTooltipVariants`; types `RichTooltipProps`, `RichTooltipTriggerMode`, `RichTooltipAnchor`, `RichTooltipVirtualAnchor`, `RichTooltipCaret`, `RichTooltipState`, `RichTooltipApi`, `RichTooltipOpenChangeReason`, …                                                                                                                                                                                                                                                                                                                                 |
+| `@chatool/ui/text-field`        | `TextField` (also `default`), `textFieldVariants`; types `TextFieldProps`, `TextFieldInputProps`, `TextFieldTextareaProps`, `TextFieldLabels`, `TextFieldClassNames`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `@chatool/ui/chip`              | `Chip` (also `default`), `chipVariants`; types `ChipProps`, `ChipVariant`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `@chatool/ui/chip-set`          | `ChipSet` (also `default`), `chipSetVariants`; types `ChipSetProps`, `ChipSetSelectionMode`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `@chatool/ui/tabs`              | `Tabs` (also `default`) + `TabList`, `Tab`, `TabPanels`, `TabPanel`; `tabsVariants`, `tabListVariants`, `tabScrollerVariants`, `tabScrollButtonVariants`, `tabVariants`, `tabContentVariants`, `tabIconVariants`, `tabLabelVariants`, `tabIndicatorVariants`, `tabPanelsVariants`, `tabPanelVariants`; types `TabsProps`, `TabListProps`, `TabProps`, `TabPanelsProps`, `TabPanelProps`, `TabBadge`, `TabsVariant`, `TabsLayout`, `TabsAlignment`, `TabsIconPosition`, `TabsIndicatorMotion`, `TabsActivationMode`, `TabsChangeReason`, `TabsChangeDetails`, `TabPanelsTransition`, `TabListClassNames`, `TabClassNames`                                                                                                                                                   |
+| `@chatool/ui/snackbar`          | `Snackbar` (also `default`) + `SnackbarHost`, `SnackbarAction`, `SnackbarDismissAction`; `snackbar()` (global imperative API: `.update`, `.dismiss`, `.clear`, `.promise`, `.queue`), `createSnackbarQueue`, `useSnackbar`; `snackbarVariants`, `snackbarHostVariants`; types `SnackbarProps`, `SnackbarHostProps`, `SnackbarActionProps`, `SnackbarDismissActionProps`, `SnackbarOptions`, `SnackbarData`, `SnackbarHandle`, `SnackbarQueue`, `SnackbarQueueState`, `SnackbarFunction`, `SnackbarDuration`, `SnackbarCloseReason`, `SnackbarStrategy`, `SnackbarSwipeDirection`, `SnackbarPoliteness`, `SnackbarAnchor`, `SnackbarPromiseMessages`                                                                                                                        |
+| `@chatool/ui/list`              | `List` (also `default`) + `ListItem`, `ListItemExpandable`, `ListItemIcon`, `ListItemAvatar`, `ListItemImage`, `ListItemVideo`, `ListItemDragHandle`, `ListDivider`; `listVariants`, `listItemVariants`, `listItemIconVariants`, `listItemAvatarVariants`, `listItemImageVariants`, `listItemVideoVariants`, `listItemDragHandleVariants`; types `ListProps`, `ListItemProps`, `ListItemContentProps`, `ListItemClassNames`, `ListItemExpandableProps`, `ListItemIconProps`, `ListItemAvatarProps`, `ListItemImageProps`, `ListItemVideoProps`, `ListItemDragHandleProps`, `ListDividerProps`, `ListVariant`, `ListDensity`, `ListSelectionMode`, `ListNavigation`, `ListItemControlPosition`, `ListItemAlign`, `ListReorderEvent`, `ListReorderAnnouncements`             |
+| `@chatool/ui/menu`              | `Menu` (also `default`) + `ContextMenu`, `MenuTrigger`, `ContextMenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuGroup`, `MenuLabel`, `MenuDivider`, `MenuSub`, `MenuSubTrigger`, `MenuSubContent`; `menuContentVariants`, `menuGroupVariants`, `menuItemVariants`, `menuLabelVariants`, `menuDividerVariants`; types `MenuProps`, `ContextMenuProps`, `MenuTriggerProps`, `ContextMenuTriggerProps`, `MenuContentProps`, `MenuItemProps`, `MenuItemSlots`, `MenuCheckboxItemProps`, `MenuCheckedState`, `MenuRadioGroupProps`, `MenuRadioItemProps`, `MenuGroupProps`, `MenuLabelProps`, `MenuDividerProps`, `MenuSubProps`, `MenuSubTriggerProps`, `MenuSubContentProps`, `MenuVariant`, `MenuLayout`, `MenuDensity` |
 
 > The MD3 button family ships the **common Button**, the **Icon button**, the
 > **Button group**, and the **FAB / extended FAB**.
@@ -1192,6 +1193,116 @@ default (`decorative={false}` exposes it); `ListItemDragHandle` takes `label`
 (default `"Reorder"`) and `icon`; `ListDivider` takes `inset` (`middle` default,
 Compose's 16dp / 16dp) · `none` · `start` · `end`, `weight` and `decorative`.
 
+### Menu (`@chatool/ui/menu`)
+
+MD3 **Expressive vertical menus** — "a list of choices on a temporary surface" —
+built from the live m3.material.io specs / guidelines / accessibility pages,
+Compose `Menu.kt` + `MenuDefaults.kt` (the `@material3expressive`
+`DropdownMenuPopup`, `DropdownMenuGroup`, `CheckableDropdownMenuItem`,
+`SelectableDropdownMenuItem`), `SegmentedMenuTokens` / `StandardMenuTokens` /
+`VibrantMenuTokens`, Compose's `MenuSamples.kt`, Material Web's
+`md-comp-menus{,-standard,-vibrant}` tokens and pixel-sampled spec art, on top of
+**Radix `DropdownMenu` / `ContextMenu`** (the WAI-ARIA APG menu button + menu).
+One subpath, composable parts:
+
+- **`Menu`** — the root (Radix `DropdownMenu`); **`ContextMenu`** — the same menu
+  opened by a secondary click / long press at the pointer (Radix `ContextMenu`).
+  Every part below works under both.
+- **`MenuTrigger`** (`asChild` → your `Button` / `IconButton` / chip) and
+  **`ContextMenuTrigger`** (the region).
+- **`MenuContent`** — the popup surface; **`MenuSub`** + **`MenuSubTrigger`** +
+  **`MenuSubContent`** — cascading submenus.
+- **`MenuItem`** (action), **`MenuCheckboxItem`** (multi-select),
+  **`MenuRadioGroup`** + **`MenuRadioItem`** (single-select).
+- **`MenuGroup`** (optionally labelled; a separate surface in a grouped menu),
+  **`MenuLabel`**, **`MenuDivider`**.
+
+The spec, as implemented:
+
+- **Surface.** `corner-large` (16dp), elevation 2, 2dp vertical padding; shrink-
+  wraps its widest item (112–280dp items). **Color mappings** (`variant`):
+  `standard` _(default)_ = `surface-container-low`; `vibrant` = `tertiary-
+container` with `on-tertiary-container` content and `tertiary` icons on
+  interaction — "more prominent, use sparingly".
+- **Items.** 44dp high, label-large; inset **4dp on every side** (4dp from the
+  container edge, 2dp above and below — a 48dp pitch, the touch target); 12dp
+  side padding (16dp from the container); 20dp icons; icon ↔ text 8dp for touch,
+  12dp for a fine pointer (Compose's precision-pointer sizing / the web token).
+  Corners 4dp, with 12dp outer corners on the first / last item of each group
+  (concentric with the 16dp container). Anatomy slots: `leadingIcon`, label,
+  `supportingText` (body-small), `badge`, `trailingText` (a shortcut, label-
+  large), `trailingIcon`; `inset` reserves the icon room.
+- **Selected state** (checked checkbox / radio items, or `selected`): the
+  tertiary container (vibrant: `tertiary` / `on-tertiary`) and 12dp corners,
+  morphing on the Expressive fast-spatial spring (colors on fast effects), plus a
+  check that **expands into** the leading slot when the item has no icon
+  (Compose's `expandHorizontally + fadeIn`; a dash when indeterminate), or an
+  icon swap (`selectedLeadingIcon`). MD3: "multi-select menus stay open until the
+  person dismisses the menu" — checkbox items keep it open, radio items close it
+  (`closeOnSelect` overrides either).
+- **States.** State layer in `on-surface` (vibrant `on-tertiary-container`):
+  hover 8%, focus 10% + a 3dp `secondary` focus ring drawn inward, pressed 10% +
+  ripple, and **active** (a submenu trigger whose submenu is open) 8%. Disabled
+  = 38% content; selected + disabled keeps its roles at 38%. MD3: **"disabled
+  menu items can receive focus but aren't selectable"** — the default
+  (`focusableWhenDisabled`); `false` gives Radix's skip behavior.
+- **Layouts** (`layout`). `standard` _(default)_: one surface — separate items
+  with `MenuDivider` (1dp `outline-variant`, 12dp side / 2dp vertical padding).
+  `grouped`: each direct `MenuGroup` is its own surface **2dp** apart, with
+  Compose's group shapes (16dp top / 8dp bottom for the first, 8dp for the
+  middle, 8dp top / 16dp bottom for the last) — a group may take its own
+  `variant`. MD3: limit gaps to one or two, never in scrolling menus.
+- **Group labels** (`MenuGroup label` / `MenuRadioGroup label` / `MenuLabel`):
+  32dp, label-large `on-surface-variant`, lined up with the item text.
+- **Submenus** open beside their item ("without overlapping it"): 2dp past the
+  parent's edge with the first item level with the trigger, flipping when there's
+  no room. **Shape morph**: "as focus moves between submenus, the corners of the
+  focused submenu become more rounded, while the unfocused submenu becomes less
+  rounded" — the menu holding focus keeps 16dp, one the user has left relaxes to
+  8dp (`corner-small`, Compose's inactive group shape).
+- **Motion.** Opens by scaling from 0.8 out of the trigger (the transform origin
+  Radix computes, like Compose's `calculateTransformOrigin`) on the fast-spatial
+  spring while fading in on fast effects; closes on fast effects. `instant` on the
+  root skips it ("desktop menus can open instantly"); reduced motion keeps only
+  the fade.
+- **Density** (`density` 0 … -3, MD3 web): each step takes 4dp off every item.
+- **Placement.** Below the trigger, start-aligned, no gap (Compose); flips /
+  shifts 8dp from the viewport edges; scrolls inside the remaining height with a
+  persistent scrollbar. `matchTriggerWidth` makes it at least as wide as the
+  trigger (select-style). Portalled into the trigger's open `<dialog>` /
+  fullscreen element / shadow root, else `<body>`, and promoted into the
+  browser's **top layer** (`popover="manual"`), so no `z-index` is needed.
+- **Trigger.** MD3: "when a menu is opened, the corresponding button … should
+  remain the same visually, with the addition of a pressed state" —
+  `MenuTrigger` keeps the button family's state layer at 10% while open.
+
+| `Menu` / `ContextMenu` prop             | Values                                                                        |
+| --------------------------------------- | ----------------------------------------------------------------------------- |
+| `open` / `defaultOpen` / `onOpenChange` | controlled / uncontrolled open state (`ContextMenu`: `onOpenChange` only)     |
+| `modal`                                 | `true` _(default)_ — outside is inert and scroll-locked; `false` for toolbars |
+| `dir`                                   | `ltr` · `rtl` (submenus open to the inline end)                               |
+| `focusableWhenDisabled`                 | `true` _(default, MD3)_ · `false`                                             |
+| `instant`                               | skip open / close motion (this menu and its submenus)                         |
+
+| `MenuContent` / `MenuSubContent` prop           | Values                                                                         |
+| ----------------------------------------------- | ------------------------------------------------------------------------------ |
+| `variant`                                       | `standard` _(default)_ · `vibrant` (a submenu inherits its parent's)           |
+| `layout`                                        | `standard` _(default)_ · `grouped`                                             |
+| `density`                                       | `0` _(default)_ · `-1` · `-2` · `-3` (inherited by submenus)                   |
+| `matchTriggerWidth`                             | at least as wide as the trigger (`MenuContent` only)                           |
+| `side` / `align` / `sideOffset` / `alignOffset` | Radix placement (`MenuContent`: `bottom` / `start` / `0`; submenus `6` / `-4`) |
+| `collisionPadding` / `loop` / `container`       | `8` / `true` (arrow keys wrap) / the portal root                               |
+
+| Item prop (`MenuItem`, `MenuCheckboxItem`, `MenuRadioItem`, `MenuSubTrigger`)                      | Values                                                                                            |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `children`                                                                                         | the label (`asChild`: your element; its children are the label)                                   |
+| `leadingIcon` / `selectedLeadingIcon`                                                              | 20dp icon / icon while selected (`false`: no indicator)                                           |
+| `supportingText` / `trailingText` / `trailingIcon` / `badge` / `inset`                             | anatomy slots (`MenuSubTrigger`: `submenuIcon` instead of `trailingIcon`)                         |
+| `disabled` / `onSelect` / `closeOnSelect` / `textValue`                                            | state / choice handler (`preventDefault()` keeps it open) / close after choosing / typeahead text |
+| `selected` / `href` / `target` / `rel` (`MenuItem`)                                                | visual selected state / render a link                                                             |
+| `checked` / `defaultChecked` / `onCheckedChange` (`MenuCheckboxItem`)                              | `true` · `false` · `"indeterminate"`                                                              |
+| `value` (`MenuRadioItem`); `value` / `defaultValue` / `onValueChange` / `label` (`MenuRadioGroup`) | single-select                                                                                     |
+
 ## Usage
 
 ```tsx
@@ -1954,6 +2065,81 @@ import Switch from "@chatool/ui/switch";
 </List>;
 ```
 
+Menu:
+
+```tsx
+import Menu, {
+  ContextMenu,
+  ContextMenuTrigger,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuDivider,
+  MenuGroup,
+  MenuItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "@chatool/ui/menu";
+
+// Overflow menu: icon-button trigger, icons, a shortcut, a divider, a submenu.
+<Menu>
+  <MenuTrigger asChild>
+    <IconButton aria-label="More options">
+      <MoreVertOutlined />
+    </IconButton>
+  </MenuTrigger>
+  <MenuContent>
+    <MenuItem
+      leadingIcon={<ContentCopyOutlined />}
+      trailingText="⌘C"
+      aria-keyshortcuts="Meta+C"
+    >
+      Copy
+    </MenuItem>
+    <MenuSub>
+      <MenuSubTrigger leadingIcon={<ShareOutlined />}>Share</MenuSubTrigger>
+      <MenuSubContent>
+        <MenuItem>Copy link</MenuItem>
+        <MenuItem href="mailto:?subject=Hi">Email</MenuItem>
+      </MenuSubContent>
+    </MenuSub>
+    <MenuDivider />
+    <MenuItem leadingIcon={<RedoOutlined />} disabled>
+      Redo
+    </MenuItem>
+  </MenuContent>
+</Menu>;
+
+// Selection: single-select closes, multi-select stays open.
+<MenuContent variant="vibrant">
+  <MenuRadioGroup label="Sort by" value={sort} onValueChange={setSort}>
+    <MenuRadioItem value="name">Name</MenuRadioItem>
+    <MenuRadioItem value="date">Date modified</MenuRadioItem>
+  </MenuRadioGroup>
+  <MenuDivider />
+  <MenuCheckboxItem checked={showHidden} onCheckedChange={setShowHidden}>
+    Show hidden files
+  </MenuCheckboxItem>
+</MenuContent>;
+
+// Grouped layout: each group is its own surface, 2dp apart.
+<MenuContent layout="grouped">
+  <MenuGroup label="Edit">…</MenuGroup>
+  <MenuGroup variant="vibrant">…</MenuGroup>
+</MenuContent>;
+
+// Context menu: right click / long press opens it at the pointer.
+<ContextMenu>
+  <ContextMenuTrigger asChild>
+    <Card>…</Card>
+  </ContextMenuTrigger>
+  <MenuContent>…</MenuContent>
+</ContextMenu>;
+```
+
 ## Customization
 
 Three layers, increasingly specific:
@@ -2291,6 +2477,37 @@ width, height }}` prop). Set them on `:root`, on the container, or per tooltip
    `action` / `control` / `expandable`), `data-lines`, `data-selected`,
    `data-disabled`, `data-dragged`, `data-interactive`; the list `data-variant`,
    `data-selection-mode`, `data-reordering`.
+
+   **`Menu`** reads `--md-comp-menu-*`: container `-container-color`,
+   `-container-shape` (16dp), `-inactive-container-shape` (8dp),
+   `-container-elevation`, `-group-shape` (8dp), `-group-padding` (2dp), `-gap`
+   (2dp); items `-item-height` (44dp), `-item-inset` (4dp), `-item-gap` (2dp),
+   `-item-leading-space` / `-item-trailing-space` (12dp), `-item-top-space`
+   (8dp), `-item-between-space` (8dp touch / 12dp fine pointer),
+   `-item-trailing-gap` (8dp), `-item-icon-size` (20dp), `-item-min-width` /
+   `-item-max-width` (112 / 280dp), `-item-shape` (4dp),
+   `-item-first-child-shape` / `-item-last-child-shape` / `-item-selected-shape`
+   (12dp), `-item-container-color`, `-item-label-text-color`,
+   `-item-leading-icon-color`, `-item-trailing-icon-color`,
+   `-item-supporting-text-color`, `-item-trailing-supporting-text-color`,
+   `-item-state-layer-color`, `-item-selected-container-color`,
+   `-item-selected-content-color`, `-item-disabled-content-color`,
+   `-item-focus-indicator-color` / `-thickness`; labels `-label-height` (32dp),
+   `-label-text-color`; dividers `-divider-color`, `-divider-thickness`,
+   `-divider-inset` (12dp), `-divider-space` (2dp); motion `-enter-scale`,
+   `-spatial-easing` / `-duration`, `-effects-easing` / `-duration` (the popup
+   also reads `--md-comp-overlay-*`). Color tokens override both `variant`s.
+   Parts carry `data-slot` (`menu-trigger`, `context-menu-trigger`,
+   `menu-content`, `menu-sub-content`, `menu-item`, `menu-checkbox-item`,
+   `menu-radio-item`, `menu-sub-trigger`, `menu-radio-group`, `menu-group`,
+   `menu-label`, `menu-divider`, `menu-item-leading`, `menu-item-icon`,
+   `menu-item-selected-icon`, `menu-item-text`, `menu-item-label`,
+   `menu-item-supporting-text`, `menu-item-trailing`, `menu-item-trailing-text`,
+   `menu-item-trailing-icon`); popups expose `data-presence` (`open` /
+   `closed`), `data-variant`, `data-layout`, `data-density`, `data-side`,
+   `data-align`, `data-visited`; items `data-leading` (`icon` / `check` /
+   `none`), `data-highlighted`, `data-state`, `data-selected`, `data-disabled`;
+   segment groups `data-segmented`.
 
 3. **`className`** (cva + `cn` merge) for one-off overrides.
 
@@ -2886,6 +3103,53 @@ and the listbox are imperative DOM work on that island; no frame of a drag
 re-renders React (each committed move runs your `onReorder` in `flushSync`, then
 FLIPs).
 
+`Menu` is the WAI-ARIA APG **menu button** + **menu** (via Radix
+`DropdownMenu`; `ContextMenu` the same menu on a secondary click), with MD3's
+menu accessibility spec on top:
+
+- **Roles.** The trigger is a `<button>` with `aria-haspopup="menu"`,
+  `aria-expanded` and `aria-controls`; the popup is `role="menu"` labelled by the
+  trigger; items are `menuitem`, `menuitemcheckbox` (`aria-checked` true / false
+  / `mixed`) or `menuitemradio` (`aria-checked`) inside `role="group"`s; dividers
+  are `separator`s; a submenu trigger is a `menuitem` with
+  `aria-haspopup="menu"` / `aria-expanded`. Never set these yourself.
+- **Names.** MD3: "the accessibility label should be the same as the menu item
+  text" — each item is labelled by its label element only and described by its
+  supporting text; icons and the trailing shortcut are `aria-hidden` (expose a
+  shortcut with `aria-keyshortcuts`). Labelled groups are `aria-labelledby` their
+  `MenuLabel`.
+- **Keyboard (MD3 table + APG).** Enter / Space / ↓ open from the trigger and
+  focus the first item ("focus should be placed on the first menu item"); ↑ / ↓
+  move and **wrap**; Home / End; letters jump to the next item that starts with
+  them (typeahead, `textValue`); → / ← (mirrored in RTL) open / close submenus;
+  Enter / Space choose; Escape closes (one level) and returns focus to the
+  trigger; Tab closes. Pointer: hover highlights, a short hover opens submenus
+  with a grace area towards them.
+- **Disabled.** MD3: "disabled menu items can receive focus but aren't
+  selectable" — they stay in the arrow-key order as `aria-disabled` and do
+  nothing when chosen (links don't navigate, submenus don't open);
+  `focusableWhenDisabled={false}` skips them instead. Dividers, gaps and labels
+  never take focus.
+- **Not color alone** (MD3: "use multiple visual cues"): selected items change
+  color **and** shape, and checkbox / radio items add a check by default (the
+  selected / unselected contrast is 3:1).
+- **Modal** by default: outside content is `aria-hidden` / inert to pointers and
+  page scroll is locked while open; `modal={false}` for toolbar menus. Focus
+  returns to the trigger as soon as the menu closes.
+- **Your part.** Give an icon-only trigger an `aria-label`. Keep items to one
+  action each — MD3: "don't add buttons, switches, or other direct actions into
+  the menu item". Keep labels short; on compact windows consider a bottom sheet
+  instead (MD3 adaptive guidance).
+
+**Rendering:** the menu subpath is a **client component** (`"use client"` on the
+views, hooks, context and the barrel; built on Radix). The parts take
+serializable props, so a static menu can be written straight inside a Server
+Component (the trigger's `asChild` child may be a server-rendered `Button`);
+handlers (`onSelect`, `onCheckedChange`, …) need a client component of yours.
+The popup mounts only while open (Radix `forceMount` + the overlay family's
+presence hook, so exit transitions finish before unmounting), is promoted into
+the top layer, and its only external client piece is the shared ripple island.
+
 ## For AI agents
 
 - **Import the subpath** `@chatool/ui/button`. There is **no `@chatool/ui` root
@@ -3169,6 +3433,23 @@ success, error })`; same `id` updates in place; `replace: true` /
 from, to })` + a `ListItemDragHandle` per row — apply the move yourself.
   Always name the list; never add roles, `tabIndex`, `aria-selected` or key
   handlers to rows. Tokens `--md-comp-list-*`.
+- **`Menu`** (`@chatool/ui/menu`, client): `Menu` / `ContextMenu` roots +
+  `MenuTrigger` (`asChild` with your `Button` / `IconButton`) /
+  `ContextMenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`,
+  `MenuRadioGroup` + `MenuRadioItem`, `MenuGroup` (`label`), `MenuLabel`,
+  `MenuDivider`, `MenuSub` + `MenuSubTrigger` + `MenuSubContent`. Items take
+  `children` (label), `leadingIcon`, `selectedLeadingIcon`, `supportingText`,
+  `trailingText` (+ `aria-keyshortcuts`), `trailingIcon`, `badge`, `inset`,
+  `disabled`, `onSelect` (`event.preventDefault()` keeps the menu open),
+  `closeOnSelect`; links via `href` or `asChild`. Use `MenuRadioItem` /
+  `MenuCheckboxItem` for real choices (checkbox items stay open, radio items
+  close); `MenuItem selected` is visual only. `MenuContent` takes `variant`
+  (`standard` / `vibrant` — sparingly), `layout` (`standard` + `MenuDivider`, or
+  `grouped` with `MenuGroup` children — no gaps in scrolling menus), `density`,
+  `matchTriggerWidth`, Radix placement props. Disabled items stay focusable by
+  default (MD3). Never set menu roles, `aria-checked` or key handlers yourself,
+  never nest interactive controls in an item, and give icon-only triggers an
+  `aria-label`. Tokens `--md-comp-menu-*`.
 - Token **colors carry a `color:` hint** (`text-[color:var(--…)]`) so `cn`/
   tailwind-merge keeps them next to the typescale class instead of dropping them.
 - **Requires `@chatool/core`**: install it and import its CSS, or it renders
