@@ -104,6 +104,21 @@ export default defineChatoolConfig({
     // the tooltip, and the overlay helpers (`focus`, `scroll-lock`) are
     // inlined.
     dialog: "src/dialogs/dialog/index.tsx",
+    // Expressive App Bar. The layout and its slot components are server-safe.
+    "app-bar": "src/app-bars/app-bar/index.tsx",
+    // The navigation family (`src/navigation/`). `./navigation-bar` and
+    // `./navigation-rail` share one server-rendered item
+    // (`navigation-item.tsx`, inlined) whose layout is inherited CSS locals.
+    // `./navigation-bar` is a pure Server Component; its client pieces are
+    // the shared `ripple` and the `navigation-keys` / `navigation-bar-scroll`
+    // islands below.
+    "navigation-bar": "src/navigation/navigation-bar/index.tsx",
+    // `./navigation-rail` is a directive-free barrel too: the items, sections
+    // and FAB are Server Components and `NavigationRail` is a server wrapper
+    // over the `navigation-rail-root` client island (expand / collapse,
+    // modal, width measurement); `NavigationRailMenuButton` is the
+    // `navigation-rail-menu-button` client island.
+    "navigation-rail": "src/navigation/navigation-rail/index.tsx",
     // INTERNAL chunk (no `exports` entry — not a public subpath). The press
     // ripple is the button family's only `"use client"` module; giving it its
     // own entry guarantees the directive is preserved as a distinct client
@@ -169,6 +184,34 @@ export default defineChatoolConfig({
     // `list-item-option` import it, and it must be ONE module instance for the
     // list and its options to see each other.
     "list-context": "src/lists/list/list-context.ts",
+    // INTERNAL chunk: arrow-key / Home / End focus movement between
+    // navigation items (bar and rail). Self-attaches to its parent `<nav>`.
+    // Not a public subpath.
+    "navigation-keys": "src/navigation/navigation-keys.tsx",
+    // INTERNAL chunk: the App Bar's optional scroll and resize observer.
+    "app-bar-scroll": "src/app-bars/app-bar/app-bar-scroll.tsx",
+    // INTERNAL chunk: the navigation bar's `hideOnScroll` watcher. Not a
+    // public subpath.
+    "navigation-bar-scroll":
+      "src/navigation/navigation-bar/navigation-bar-scroll.tsx",
+    // INTERNAL chunk: the `NavigationRail` root (`"use client"`: expansion
+    // state, modal top layer, width measurement, context). Keeps
+    // `navigation-rail.mjs` directive-free. It must import nothing from
+    // `navigation/config.ts` / the rail variants (the wrapper passes the
+    // classes). Not a public subpath.
+    "navigation-rail-root":
+      "src/navigation/navigation-rail/navigation-rail-root.tsx",
+    // INTERNAL chunk: the root's `"use client"` logic hook — its own entry so
+    // every client module of the rail is a single-module chunk.
+    "navigation-rail-logic": "src/navigation/navigation-rail/use-logic.ts",
+    // INTERNAL chunk: the rail context (+ `useNavigationRail`). Both the root
+    // and the menu button import it; it must be ONE module instance.
+    "navigation-rail-context":
+      "src/navigation/navigation-rail/navigation-rail-context.ts",
+    // INTERNAL chunk: `NavigationRailMenuButton` (`"use client"`: it toggles
+    // the rail through context). Re-exported by the directive-free barrel.
+    "navigation-rail-menu-button":
+      "src/navigation/navigation-rail/navigation-rail-menu-button.tsx",
   },
   // react / react-dom (peers), @chatool/utils, radix-ui and cva (deps) —
   // including `react/jsx-runtime` — are externalized automatically.

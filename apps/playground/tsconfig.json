@@ -76,6 +76,15 @@
       "@chatool/ui/list": ["../../packages/ui/src/lists/list/index.tsx"],
       "@chatool/ui/menu": ["../../packages/ui/src/menus/menu/index.tsx"],
       "@chatool/ui/dialog": ["../../packages/ui/src/dialogs/dialog/index.tsx"],
+      "@chatool/ui/app-bar": [
+        "../../packages/ui/src/app-bars/app-bar/index.tsx"
+      ],
+      "@chatool/ui/navigation-bar": [
+        "../../packages/ui/src/navigation/navigation-bar/index.tsx"
+      ],
+      "@chatool/ui/navigation-rail": [
+        "../../packages/ui/src/navigation/navigation-rail/index.tsx"
+      ],
       "@chatool/icons/*": ["../../packages/icons/src/*.tsx"]
     }
   },

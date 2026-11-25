@@ -61,6 +61,9 @@ its only client part is the press ripple, a separate island (see
 | `@chatool/ui/list`              | `List` (also `default`) + `ListItem`, `ListItemExpandable`, `ListItemIcon`, `ListItemAvatar`, `ListItemImage`, `ListItemVideo`, `ListItemDragHandle`, `ListDivider`; `listVariants`, `listItemVariants`, `listItemIconVariants`, `listItemAvatarVariants`, `listItemImageVariants`, `listItemVideoVariants`, `listItemDragHandleVariants`; types `ListProps`, `ListItemProps`, `ListItemContentProps`, `ListItemClassNames`, `ListItemExpandableProps`, `ListItemIconProps`, `ListItemAvatarProps`, `ListItemImageProps`, `ListItemVideoProps`, `ListItemDragHandleProps`, `ListDividerProps`, `ListVariant`, `ListDensity`, `ListSelectionMode`, `ListNavigation`, `ListItemControlPosition`, `ListItemAlign`, `ListReorderEvent`, `ListReorderAnnouncements`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `@chatool/ui/menu`              | `Menu` (also `default`) + `ContextMenu`, `MenuTrigger`, `ContextMenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuGroup`, `MenuLabel`, `MenuDivider`, `MenuSub`, `MenuSubTrigger`, `MenuSubContent`; `menuContentVariants`, `menuGroupVariants`, `menuItemVariants`, `menuLabelVariants`, `menuDividerVariants`; types `MenuProps`, `ContextMenuProps`, `MenuTriggerProps`, `ContextMenuTriggerProps`, `MenuContentProps`, `MenuItemProps`, `MenuItemSlots`, `MenuCheckboxItemProps`, `MenuCheckedState`, `MenuRadioGroupProps`, `MenuRadioItemProps`, `MenuGroupProps`, `MenuLabelProps`, `MenuDividerProps`, `MenuSubProps`, `MenuSubTriggerProps`, `MenuSubContentProps`, `MenuVariant`, `MenuLayout`, `MenuDensity`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `@chatool/ui/dialog`            | `Dialog` (also `default`) + `DialogTrigger`, `DialogContent`, `DialogIcon`, `DialogHeadline`, `DialogHeader`, `DialogBody`, `DialogSupportingText`, `DialogActions`, `DialogAction`, `DialogClose`, `DialogCloseButton`, `DialogForm`, `DialogHost`; `dialog` (imperative `confirm` / `alert` / `show` / `close` / `closeAll`), `createDialogStore`, `useDialog`; `dialogLayerVariants`, `dialogScrimVariants`, `dialogSurfaceVariants`, `dialogContainerVariants`, `dialogIconVariants`, `dialogHeadlineVariants`, `dialogHeaderVariants`, `dialogBodyVariants`, `dialogBodyWrapperVariants`, `dialogDividerVariants`, `dialogSupportingTextVariants`, `dialogActionsVariants`, `dialogCloseButtonVariants`; types `DialogProps`, `DialogTriggerProps`, `DialogContentProps`, `DialogIconProps`, `DialogHeadlineProps`, `DialogHeaderProps`, `DialogBodyProps`, `DialogSupportingTextProps`, `DialogActionsProps`, `DialogActionProps`, `DialogCloseProps`, `DialogCloseButtonProps`, `DialogFormProps`, `DialogHostProps`, `DialogApi`, `DialogChangeReason`, `DialogChangeDetails`, `DialogInitialFocus`, `DialogReturnFocus`, `DialogVariant`, `DialogLayout`, `DialogPosition`, `DialogDensity`, `DialogOptions`, `DialogActionOptions`, `DialogConfirmOptions`, `DialogAlertOptions`, `DialogHandle`, `DialogEntry`, `DialogStore` |
+| `@chatool/ui/app-bar`           | `AppBar` (also `default`), `AppBarIconButton`, `AppBarSearch`, `appBarVariants`; types `AppBarProps`, `AppBarClassNames`, `AppBarIconButtonProps`, `AppBarSearchProps`, `AppBarScrollBehavior`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `@chatool/ui/navigation-bar`    | `NavigationBar` (also `default`) + `NavigationBarItem`; `navigationBarVariants`; types `NavigationBarProps`, `NavigationBarItemProps`, `NavigationBarItemLayout`, `NavigationBarArrangement`, `NavigationBarPosition`, `NavigationItemBadge`, `NavigationResponsive`, `NavigationWindowClass`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `@chatool/ui/navigation-rail`   | `NavigationRail` (also `default`) + `NavigationRailItem`, `NavigationRailSection`, `NavigationRailFab`, `NavigationRailMenuButton`, `useNavigationRail`; `navigationRailVariants`, `navigationRailNavVariants`; types `NavigationRailProps`, `NavigationRailItemProps`, `NavigationRailSectionProps`, `NavigationRailFabProps`, `NavigationRailMenuButtonProps`, `NavigationRailArrangement`, `NavigationRailColor`, `NavigationRailIndicator`, `NavigationRailContextValue`, `NavigationItemBadge`, `NavigationResponsive`, `NavigationWindowClass`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 > The MD3 button family ships the **common Button**, the **Icon button**, the
 > **Button group**, and the **FAB / extended FAB**.
@@ -1419,6 +1422,181 @@ returnValue, event, cancel })` — `cancel()` vetoes it (a "Discard changes?"
 | `DialogForm` `layoutBox`                              | keep the form's box (default `display: contents`)                                                             |
 | `DialogHost` `store` / `labels`                       | scoped store / localized `confirm` · `dismiss` · `acknowledge` · `close` labels                               |
 
+### App Bar (`@chatool/ui/app-bar`)
+
+Material 3 Expressive App Bars show where people are and give them access to
+navigation and one or two essential actions. Use the small variant when the
+title should share a row with the controls. A flexible variant gives a page
+headline its own row and room to wrap. Use the search variant when discovery
+is the primary entry point. [Material Design App Bars](https://m3.material.io/components/app-bars/)
+
+| Variant           | Minimum height                       | Headline                | Subtitle     |
+| ----------------- | ------------------------------------ | ----------------------- | ------------ |
+| `small`           | 64 px                                | Title Large             | Label Medium |
+| `medium-flexible` | 112 px, or 136 px with a subtitle    | Headline Medium         | Label Large  |
+| `large-flexible`  | 120 px, or 152 px with a subtitle    | Display Small           | Title Medium |
+| `search`          | 64 px, including a 56 px search pill | Body Large search label |              |
+
+Heights use rem units so the component can grow with the user's font settings.
+The surface changes to Surface Container when content scrolls underneath a
+sticky bar. The search pill moves from Surface Container High to Surface
+Container Highest. [Compose App Bar tokens](https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens)
+
+```tsx
+import AppBar, { AppBarIconButton } from "@chatool/ui/app-bar";
+import ArrowBackOutlined from "@chatool/icons/ArrowBackOutlined";
+
+<AppBar
+  variant="large-flexible"
+  headline="Field notes"
+  subtitle="Pacific Northwest"
+  scrollBehavior="exit-until-collapsed"
+  navigation={
+    <AppBarIconButton asChild aria-label="Back to library">
+      <a href="/library">
+        <ArrowBackOutlined className="rtl:-scale-x-100" />
+      </a>
+    </AppBarIconButton>
+  }
+/>;
+```
+
+| App Bar prop            | Use                                                                                                                                 |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `variant`               | `small` (default), `medium-flexible`, `large-flexible`, or `search`                                                                 |
+| `headline`, `subtitle`  | Plain text for title variants. A single heading stays accessible through the compact transition.                                    |
+| `headlineAs`            | `h1` (default) through `h6`, or `span`. Select the level from the page outline.                                                     |
+| `align`, `wrap`         | Start or center the headline. Flexible headlines wrap by default. Compact titles ellipsize.                                         |
+| `navigation`, `actions` | Slots for links, labelled icon buttons, avatars, or a menu trigger. Keep secondary actions in an overflow menu when space is tight. |
+| `search`                | Required for the search variant. Pass an `AppBarSearch` trigger or your own search UI.                                              |
+| `supportingContent`     | Optional row below the primary content. In a native header, `children` also supplies this row.                                      |
+| `scrollBehavior`        | `none` (default), `pinned`, `enter-always`, or `exit-until-collapsed`                                                               |
+| `scrollContainer`       | ID of the enclosing scrollable element. Omitting it uses document scroll.                                                           |
+| `scrolled`, `safeArea`  | Override the tonal state or opt into the browser's top and horizontal safe-area insets.                                             |
+| `classNames`            | Slot overrides for `frame`, `row`, `navigation`, `actions`, `headline`, `subtitle`, `expanded`, `search`, and `supporting`.         |
+| `asChild`               | Compose onto a single host element such as `<div />`. Use `supportingContent` for the optional row.                                 |
+
+`AppBarIconButton` uses the same variants and toggle props as `IconButton`.
+It renders a 24 px icon in a 40 px visual button with a 48 px pointer target.
+Give icon-only controls an accessible name and choose a link for navigation.
+
+`AppBarSearch` is a button with a required `label`, optional decorative
+`leadingIcon` and `trailingIcon`, and `align="start" | "center"`. Use
+`asChild` with an anchor to link to a search page. For in-place search, use
+it inside `<DialogTrigger asChild>` and give the expanded search view its own
+labelled input. The app supplies the query, results, and search view layout.
+Use the App Bar's outer action slot for an independent action.
+[Compose App Bar with Search](https://developer.android.com/reference/kotlin/androidx/compose/material3/AppBarWithSearch.composable)
+
+#### Scrolling and accessibility
+
+Place a sticky App Bar first in the scroll container with its content below.
+Use `pinned` for a constant-height bar. `exit-until-collapsed` condenses a
+flexible bar into a small title row and expands it as the scroll position
+approaches the start. `enter-always` reveals a small or search bar, or
+re-expands a flexible bar, as soon as the user scrolls back. The visual
+transition preserves the content's scroll position. Keyboard focus reveals
+a hidden compact bar, and reduced-motion preferences keep the bar pinned.
+Set scroll padding on the enclosing scroller when a sticky bar could cover
+anchor targets or focused content.
+
+The native `header` supplies a banner landmark at page level and ordinary
+header semantics inside a section. Controls keep their native tab order and
+keyboard behavior. The compact duplicate title is hidden from assistive
+technology. All parts are Server Components, with client islands for the
+button ripple and the optional scroll observer.
+[WAI-ARIA Landmark Regions](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/)
+
+#### Customization
+
+Override any of these CSS variables on the root or an ancestor.
+
+- Surface and text roles use `--md-comp-app-bar-container-color`,
+  `--md-comp-app-bar-scrolled-container-color`,
+  `--md-comp-app-bar-headline-color`, `--md-comp-app-bar-subtitle-color`,
+  `--md-comp-app-bar-navigation-color`, and `--md-comp-app-bar-action-color`.
+- Search uses `--md-comp-app-bar-search-container-color`,
+  `--md-comp-app-bar-scrolled-search-container-color`,
+  `--md-comp-app-bar-search-label-color`, `--md-comp-app-bar-search-height`,
+  and `--md-comp-app-bar-search-max-width`.
+- Layout uses `--md-comp-app-bar-row-height`,
+  `--md-comp-app-bar-expanded-row-height`, `--md-comp-app-bar-edge-padding`,
+  `--md-comp-app-bar-title-inset`, `--md-comp-app-bar-title-bottom-padding`,
+  and `--md-comp-app-bar-sticky-offset`. Use `classNames.frame` for direct
+  surface styling and `className` for the outer layout and stacking order.
+
+### Navigation bar & rail (`@chatool/ui/navigation-bar`, `@chatool/ui/navigation-rail`)
+
+MD3 **Expressive** navigation — the **flexible navigation bar** (Compose
+`ShortNavigationBar`) for compact / medium windows and the **collapsed /
+expanded / modal navigation rail** (Compose `WideNavigationRail` /
+`ModalWideNavigationRail`) for medium and larger ones (MD3: never both at once).
+Built from the live m3.material.io guidelines / specs (and their measured spec
+art) / accessibility pages, Compose `NavigationItem.kt` + `NavigationBar*` /
+`NavigationRail*` tokens, Material Web `md-comp-nav-bar*` / `md-comp-nav-rail*`
+tokens and MDC-Android's Expressive styles. Both render **one shared navigation
+item** whose layout comes from inherited CSS locals, so the same server-rendered
+markup is a bar's vertical or horizontal item or a rail's collapsed or expanded
+item, and **morphs** between them.
+
+| element                   | bar · vertical           | bar · horizontal          | rail · collapsed         | rail · expanded          |
+| ------------------------- | ------------------------ | ------------------------- | ------------------------ | ------------------------ |
+| container                 | 64dp tall                | 64dp tall                 | 96dp wide                | 220–360dp (fits items)   |
+| item                      | 6 / 6dp pad              | 12 / 12dp pad             | 64dp, 4dp apart          | 56dp, no gap             |
+| active indicator          | 56 × 32dp                | hug × 40dp                | 56 × 32dp                | hug × 56dp, from 20dp    |
+| icon ↔ label / label type | 4dp below / label-medium | 4dp beside / label-medium | 4dp below / label-medium | 8dp beside / label-large |
+
+- **Item** (`NavigationBarItem` / `NavigationRailItem`, Server Components):
+  `icon` (outlined) + `selectedIcon` (filled — Material Symbols font icons also
+  animate `FILL`), `label` (required), `selected` (→ `aria-current`, the
+  indicator grows from the center on the default spatial spring), `badge`
+  (`true` dot · number / string count · full `Badge` props — on the icon, and
+  beside the label in an expanded rail), `disabled`, `href` (link) / no `href`
+  (button) / `asChild` (router link), `current`, `wrapperClassName`. The press
+  ripple is clipped to the indicator and fires from anywhere on the full-width
+  target.
+- **`NavigationBar`** (Server Component): `itemLayout` (`vertical` /
+  `horizontal`, or per window class — default vertical, horizontal from 600px),
+  `arrangement` (`auto` · `equal` · `centered`: Compose's 60–90% for 3–6
+  items), `position` (`static` · `fixed` · `sticky`), `hideOnScroll` (+
+  `scrollContainer`), `visible`, `safeArea`.
+- **`NavigationRail`** (server wrapper over a client root): `expanded` /
+  `defaultExpanded` / `onExpandedChange`, `modal` (or per window class) +
+  `hideOnCollapse` + `collapseOnSelect`, `header`, `arrangement` (`top` ·
+  `center` · `bottom`), `expandedWidth` (`auto` = widest item within
+  220–360dp), `collapsedLabels`, `indicator` (`hug` · `fill`), `color`
+  (`surface` · `surface-container` · `transparent`), `divider`, `elevated`,
+  `layoutClassName` (the box that takes space; `className` styles the `<nav>`).
+- **`NavigationRailMenuButton`** (client): the menu ⇄ menu-open toggle with
+  `aria-expanded` / `aria-controls`, `expandLabel` / `collapseLabel` (+ tooltip),
+  `icon` / `expandedIcon`. **`NavigationRailFab`**: a flat 56dp FAB that becomes
+  an **extended FAB** when the rail expands. **`NavigationRailSection`**: a
+  titled group of secondary destinations revealed by the expanded rail
+  (`visibility` `expanded` · `always`). **`useNavigationRail()`**: the rail's
+  `expanded` / `setExpanded` / `toggle` / `modal` / `navId` for your own
+  controls.
+
+| `NavigationBar` prop               | Values                                                                                                                                   |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `itemLayout`                       | `vertical` · `horizontal` · `{ compact, medium, expanded, large, extraLarge }` (default `{ compact: "vertical", medium: "horizontal" }`) |
+| `arrangement`                      | `auto` _(default)_ · `equal` · `centered`                                                                                                |
+| `position`                         | `static` _(default)_ · `fixed` · `sticky`                                                                                                |
+| `hideOnScroll` / `scrollContainer` | slide away scrolling down, back scrolling up (never while focused) / CSS selector (window)                                               |
+| `visible` / `safeArea`             | `false` slides it out + `inert` / bottom + side `env(safe-area-inset-*)` padding (default `true`)                                        |
+| `aria-label`                       | landmark name (default `"Main"`)                                                                                                         |
+
+| `NavigationRail` prop                               | Values                                                                                     |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `expanded` / `defaultExpanded` / `onExpandedChange` | expansion (controlled / uncontrolled)                                                      |
+| `modal`                                             | `false` _(default)_ · `true` · per window class, e.g. `{ compact: true, expanded: false }` |
+| `hideOnCollapse` / `collapseOnSelect`               | modal only: hidden until opened / collapse after choosing (default `true`)                 |
+| `header`                                            | `NavigationRailMenuButton`, `NavigationRailFab`, a logo                                    |
+| `arrangement`                                       | `top` _(default)_ · `center` · `bottom`                                                    |
+| `expandedWidth`                                     | `auto` _(default)_ · px number · CSS length                                                |
+| `collapsedLabels` / `indicator`                     | `true` _(default)_ · `false` (icon-only) / `hug` _(default)_ · `fill`                      |
+| `color` / `divider` / `elevated`                    | `surface` _(default)_ · `surface-container` · `transparent` / edge divider / level 1       |
+| `layoutClassName` / `className`                     | the layout box / the `<nav>`                                                               |
+
 ## Usage
 
 ```tsx
@@ -2323,6 +2501,57 @@ const ok = await dialog.confirm({
 });
 ```
 
+```tsx
+import NavigationBar, { NavigationBarItem } from "@chatool/ui/navigation-bar";
+import NavigationRail, {
+  NavigationRailFab,
+  NavigationRailItem,
+  NavigationRailMenuButton,
+  NavigationRailSection,
+} from "@chatool/ui/navigation-rail";
+import Link from "next/link";
+
+// Compact / medium windows: a bottom bar (vertical items → horizontal at 600px).
+<NavigationBar position="fixed" hideOnScroll>
+  <NavigationBarItem
+    href="/"
+    label="Home"
+    icon={<HomeOutlined />}
+    selectedIcon={<HomeFilled />}
+    selected
+  />
+  <NavigationBarItem asChild label="Chats" icon={<ChatOutlined />} badge={3}>
+    <Link href="/chats" />
+  </NavigationBarItem>
+  <NavigationBarItem href="/people" label="People" icon={<GroupOutlined />} />
+</NavigationBar>;
+
+// Medium+ windows: a rail with a menu button, a FAB and secondary destinations;
+// modal (over the content) below 840px, beside it from there up.
+<div className="flex h-dvh">
+  <NavigationRail
+    modal={{ compact: true, expanded: false }}
+    header={
+      <>
+        <NavigationRailMenuButton />
+        <NavigationRailFab icon={<EditFilled />} label="New chat" />
+      </>
+    }
+  >
+    <NavigationRailItem href="/" label="Home" icon={<HomeOutlined />} selected />
+    <NavigationRailItem href="/chats" label="Chats" icon={<ChatOutlined />} badge={12} />
+    <NavigationRailSection label="Library">
+      <NavigationRailItem href="/starred" label="Starred" icon={<StarOutlined />} />
+    </NavigationRailSection>
+  </NavigationRail>
+  <main className="flex-1">…</main>
+</div>;
+
+// Adaptive (MD3): bar on compact windows, rail from medium up — never both.
+<NavigationBar className="min-[600px]:hidden">…</NavigationBar>
+<NavigationRail layoutClassName="max-[599px]:hidden">…</NavigationRail>
+```
+
 ## Customization
 
 Three layers, increasingly specific:
@@ -2717,6 +2946,35 @@ width, height }}` prop). Set them on `:root`, on the container, or per tooltip
    (`open` / `closed`), `data-layout`, `data-position`; the surface
    `data-layout`, `data-density`; the body wrapper `data-scrollable`,
    `data-overflow-top`, `data-overflow-bottom`; the trigger `data-state`.
+
+   **`NavigationBar`** reads `--md-comp-nav-bar-*`: `-container-color`
+   (`surface-container`), `-container-height` (64dp), `-container-shape`,
+   `-container-shadow`, `-z-index` (fixed / sticky); items
+   `-active-indicator-color` (`secondary-container`), `-active-indicator-shape`
+   (full), `-active-icon-color` / `-inactive-icon-color`,
+   `-active-label-text-color` (`secondary`, below the icon) /
+   `-active-label-text-color-inside` (`on-secondary-container`, inside the
+   indicator) / `-inactive-label-text-color`, `-active-` / `-inactive-state-layer-color`,
+   `-focus-color`. **`NavigationRail`** reads the same item tokens under
+   `--md-comp-nav-rail-*`, plus `-container-color` (`surface`),
+   `-collapsed-container-width` (96dp), `-expanded-container-width` (fallback
+   220dp before measuring), `-modal-container-color` (`surface-container`),
+   `-modal-container-shape` (corner-large), `-scrim-color` / `-scrim-opacity`
+   (32%), `-divider-color`, `-top-space` (44dp), `-header-space` (40dp),
+   `-bottom-space`, `-section-header-color`. Motion for both:
+   `--md-comp-nav-spatial-easing` / `-duration` (default spatial, 412ms),
+   `--md-comp-nav-fast-spatial-easing` / `-duration` (modal, 348ms),
+   `--md-comp-nav-effects-easing` / `-duration`. Badges read
+   `--md-comp-badge-*`, the rail FAB `--md-comp-fab-*`. Parts carry `data-slot`
+   (`nav-bar`, `nav-bar-list`, `nav-bar-item`, `nav-rail`, `nav-rail-layer`,
+   `nav-rail-scrim`, `nav-rail-container`, `nav-rail-header`, `nav-rail-list`,
+   `nav-rail-item`, `nav-rail-section`, `nav-rail-section-label`,
+   `nav-rail-menu`, `nav-rail-menu-button`, and per item `nav-item`,
+   `nav-item-frame`, `nav-item-track`, `nav-item-indicator`, `nav-item-icon`,
+   `nav-item-badge`, `nav-item-label`, `nav-item-trailing-badge`,
+   `nav-item-top-label`); items expose `data-selected` / `data-disabled`, the
+   rail `data-expanded` / `data-open` / `data-modal` / `data-hidden`, a
+   scrolled-away bar `data-scroll-hidden`.
 
 3. **`className`** (cva + `cn` merge) for one-off overrides.
 
@@ -3399,6 +3657,48 @@ portal (`container` for the rare `display: none` ancestor) — and is never
 server-rendered open: `defaultOpen` opens it right after hydration. Its external
 client pieces are the shared ripple island and the tooltip.
 
+`NavigationBar` / `NavigationRail` follow MD3's navigation accessibility
+pages with web semantics (a `<nav>` landmark of links — not ARIA tabs, which
+are for in-page panels):
+
+- **Landmark & names.** A `<nav>` named "Main" by default (`aria-label` /
+  `aria-labelledby` to rename) around a list (`<ul role="list">`) of
+  links / buttons. Each item is named by its label (the icon is decorative; the
+  visible below-the-icon copy is `aria-hidden`, the beside-the-icon label is
+  the named one and stays in the tree even when visually folded), followed by
+  its badge ("Chats, 3", "Alerts, New notification"). Pass `aria-label` for a
+  more descriptive name (MD3: "Library" → "Music library").
+- **Current destination.** `selected` sets `aria-current="page"` (or
+  `current`): announced by screen readers, never conveyed by color alone (the
+  indicator + filled icon).
+- **Keyboard (MD3).** Initial focus lands on the first item (or the rail's menu
+  / FAB); **Tab** moves between items, and the **arrow keys** (←/→ in a bar,
+  mirrored in RTL; ↑/↓ in a rail), **Home** and **End** move too; Enter (links)
+  / Enter + Space (buttons) select. Disabled items leave the Tab order.
+- **Rail menu button.** `aria-expanded` + `aria-controls` on a named button
+  ("Expand navigation" / "Collapse navigation", also its tooltip).
+- **Modal rail.** Over a scrim with the page scroll-locked; **Escape** or a
+  scrim press closes it, **Tab** cycles inside, choosing a destination closes
+  it; a hidden rail moves focus to the current destination when opened and back
+  to the opener when closed. A hidden or collapsed section's links are
+  `visibility: hidden` (out of the Tab order and the tree).
+- **Text scaling.** Labels may wrap (vertical) and items grow with them, as MD3
+  asks up to 2× text.
+- **Your part.** 3–5 bar destinations (3–7 in a collapsed rail), short 1–2
+  word labels, filled icons for `selectedIcon`, one current destination; don't
+  hide the bar on scroll for screen-reader users (offer a setting).
+
+**Rendering:** `@chatool/ui/navigation-bar` is a **Server Component** (no
+directive): items render server-side with their selected state; the client
+pieces are islands — the shared press ripple, the arrow-key handler and (only
+with `hideOnScroll`) the scroll watcher. `@chatool/ui/navigation-rail` is a
+**directive-free barrel** too: items, sections and the FAB are Server
+Components that read the rail's state from CSS; `NavigationRail` is a server
+wrapper over the `"use client"` root (expansion, the modal top layer, width
+measurement) and `NavigationRailMenuButton` is a client island. All layouts,
+breakpoints and morphs are CSS (no hydration flash); before hydration a
+collapsed rail is complete and an expanded one uses the 220dp minimum width.
+
 ## For AI agents
 
 - **Import the subpath** `@chatool/ui/button`. There is **no `@chatool/ui` root
@@ -3721,6 +4021,35 @@ from, to })` + a `ListItemDragHandle` per row — apply the move yourself.
   `z-index`, portal, focus trap, scroll lock or Escape handler around it, never
   set `aria-modal` / roles / `aria-labelledby` by hand, and don't nest a
   `DialogContent` in a `display: none` subtree. Tokens `--md-comp-dialog-*`.
+- **`AppBar`** (`@chatool/ui/app-bar`, Server Component) supports four
+  Expressive variants (`small`, `medium-flexible`, `large-flexible`, `search`).
+  Set `headline` and optional `subtitle`, or pass a `search` slot with
+  `AppBarSearch`. Compose labelled `AppBarIconButton` controls in
+  `navigation` and `actions`. Opt into `pinned`, `enter-always`, or
+  `exit-until-collapsed` at the start of the document or an enclosing
+  `scrollContainer`. Customize via `--md-comp-app-bar-*` and `classNames`.
+- **`NavigationBar`** (`@chatool/ui/navigation-bar`, Server Component) +
+  **`NavigationRail`** (`@chatool/ui/navigation-rail`, server wrapper over a
+  client root): MD3 Expressive navigation. Items (`NavigationBarItem` /
+  `NavigationRailItem`) take `icon` + `selectedIcon` (filled) + `label`
+  (required) + `selected` (→ `aria-current`) + `badge` (`true` / count / `Badge`
+  props) + `disabled`; `href` → link, no `href` → button with `onClick`,
+  `asChild` → router `<Link>`. Bar: `itemLayout` (default vertical → horizontal
+  at 600px, or per window class), `arrangement`, `position="fixed"`,
+  `hideOnScroll`, `visible`. Rail: `expanded` / `defaultExpanded` /
+  `onExpandedChange`, `header={<><NavigationRailMenuButton /><NavigationRailFab
+icon label /></>}`, `NavigationRailSection label` for secondary destinations,
+  `modal` (or `{ compact: true, expanded: false }`) + `hideOnCollapse`,
+  `arrangement`, `expandedWidth`, `collapsedLabels`, `indicator`, `color`,
+  `divider`, `elevated`, `layoutClassName` (size the layout box, e.g. `h-dvh`
+  / `sticky`); `useNavigationRail()` in client code for custom controls. MD3
+  rules: bar for compact / medium windows (3–5 items), rail for medium+ (3–7
+  collapsed), never both visible; always a label; filled icon when selected.
+  Never set roles, `tabIndex`, `aria-current` or key handlers on items yourself,
+  never wrap items in extra elements inside the list (they render their own
+  `<li>`), and don't put a `z-index` / portal around a modal rail (it uses the
+  top layer). Tokens `--md-comp-nav-bar-*` / `--md-comp-nav-rail-*` /
+  `--md-comp-nav-*` (motion).
 - Token **colors carry a `color:` hint** (`text-[color:var(--…)]`) so `cn`/
   tailwind-merge keeps them next to the typescale class instead of dropping them.
 - **Requires `@chatool/core`**: install it and import its CSS, or it renders

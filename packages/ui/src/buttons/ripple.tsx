@@ -11,6 +11,14 @@ interface RippleProps {
   centered?: boolean;
   /** Classes merged onto the overlay, e.g. to size/shape it inside its host. */
   className?: string;
+  /**
+   * Listen for presses on the closest ancestor matching this selector instead
+   * of the direct parent. The ripple still radiates inside its own (clipped)
+   * layer, from where the pointer is relative to it — so a press anywhere on
+   * a navigation item ripples through that item's active-indicator shape, as
+   * Compose's `MappedInteractionSource` does.
+   */
+  hostSelector?: string;
 }
 
 /** MD3 standard easing — WAAPI needs a literal curve, not a CSS variable. */
@@ -32,18 +40,21 @@ const RIPPLE_OPACITY = 0.18;
  * no event wiring — keeping the button directive-free. Presses are ignored when
  * the host is disabled / loading (`[data-loading]`) or the pointer isn't primary.
  */
-const Ripple = ({ centered = false, className }: RippleProps) => {
+const Ripple = ({ centered = false, className, hostSelector }: RippleProps) => {
   const layerRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const layer = layerRef.current;
-    const host = layer?.parentElement;
+    const host = hostSelector
+      ? layer?.parentElement?.closest<HTMLElement>(hostSelector)
+      : layer?.parentElement;
     if (!layer || !host) return;
 
     const onPointerDown = (event: PointerEvent) => {
       if (
         event.button !== 0 ||
         host.matches(":disabled") ||
+        host.getAttribute("aria-disabled") === "true" ||
         host.hasAttribute("data-loading") ||
         // A host that wraps a native control (e.g. the checkbox's `<input>`)
         // is inert when that control is disabled — including via a disabled
@@ -78,7 +89,7 @@ const Ripple = ({ centered = false, className }: RippleProps) => {
 
     host.addEventListener("pointerdown", onPointerDown);
     return () => host.removeEventListener("pointerdown", onPointerDown);
-  }, [centered]);
+  }, [centered, hostSelector]);
 
   return (
     <span

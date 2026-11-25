@@ -260,6 +260,36 @@
         "types": "./dist/dialog.d.cts",
         "default": "./dist/dialog.cjs"
       }
+    },
+    "./app-bar": {
+      "import": {
+        "types": "./dist/app-bar.d.mts",
+        "default": "./dist/app-bar.mjs"
+      },
+      "require": {
+        "types": "./dist/app-bar.d.cts",
+        "default": "./dist/app-bar.cjs"
+      }
+    },
+    "./navigation-bar": {
+      "import": {
+        "types": "./dist/navigation-bar.d.mts",
+        "default": "./dist/navigation-bar.mjs"
+      },
+      "require": {
+        "types": "./dist/navigation-bar.d.cts",
+        "default": "./dist/navigation-bar.cjs"
+      }
+    },
+    "./navigation-rail": {
+      "import": {
+        "types": "./dist/navigation-rail.d.mts",
+        "default": "./dist/navigation-rail.mjs"
+      },
+      "require": {
+        "types": "./dist/navigation-rail.d.cts",
+        "default": "./dist/navigation-rail.cjs"
+      }
     }
   },
   "scripts": {

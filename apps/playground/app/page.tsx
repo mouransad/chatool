@@ -21,6 +21,16 @@ import { FabCollapseOnScroll, FabShowHide } from "./components/fab-demo";
 import { ChipFilterSet, ChipInputSet } from "./components/chip-demo";
 import { TabsBadgeInbox, TabsSwipeable } from "./components/tabs-demo";
 import { MenuSelectionDemo } from "./components/menu-demo";
+import { AppBarDemo } from "./components/app-bar-demo";
+import AppBar, { AppBarIconButton } from "@chatool/ui/app-bar";
+import {
+  NavigationBarDemo,
+  NavigationRailDemo,
+} from "./components/navigation-demo";
+import NavigationBar, { NavigationBarItem } from "@chatool/ui/navigation-bar";
+import NavigationRail, {
+  NavigationRailItem,
+} from "@chatool/ui/navigation-rail";
 import {
   DialogAsyncDemo,
   DialogFullScreenDemo,
@@ -100,6 +110,8 @@ import Card, {
   CardSupportingText,
 } from "@chatool/ui/card";
 import ChatOutlined from "@chatool/icons/ChatOutlined";
+import HomeOutlined from "@chatool/icons/HomeOutlined";
+import HomeFilled from "@chatool/icons/HomeFilled";
 import CheckOutlined from "@chatool/icons/CheckOutlined";
 import ArrowForwardOutlined from "@chatool/icons/ArrowForwardOutlined";
 import KeyboardArrowDownOutlined from "@chatool/icons/KeyboardArrowDownOutlined";
@@ -1632,6 +1644,104 @@ export default function Home() {
         <DialogAsyncDemo />
         <DialogFullScreenDemo />
         <DialogImperativeDemo />
+      </Section>
+
+      <Section
+        title="App Bar — MD3 Expressive"
+        hint="Compare the title layouts, scroll the trail guide, or open the search view."
+      >
+        <div id="app-bar-demo" className="gap-3 grid w-full">
+          <div className="overflow-clip rounded-xl border border-outline-variant">
+            <AppBar
+              headline="Field notes"
+              headlineAs="h3"
+              subtitle="March collection"
+              align="center"
+              navigation={
+                <AppBarIconButton asChild aria-label="Open field notes">
+                  <a href="#app-bar-demo">
+                    <StarOutlined />
+                  </a>
+                </AppBarIconButton>
+              }
+            />
+          </div>
+          <div className="overflow-clip rounded-xl border border-outline-variant">
+            <AppBar
+              variant="medium-flexible"
+              headline="Field notes from the Pacific Northwest"
+              headlineAs="h3"
+              subtitle="March collection"
+              actions={
+                <AppBarIconButton
+                  asChild
+                  variant="filled"
+                  aria-label="See trail guide"
+                >
+                  <a href="#app-bar-demo">
+                    <LocationOnOutlined />
+                  </a>
+                </AppBarIconButton>
+              }
+            />
+          </div>
+          <AppBarDemo />
+        </div>
+      </Section>
+
+      {/* @chatool/ui/navigation-bar + navigation-rail — server-rendered links + client demos */}
+      <Section
+        title="Navigation bar & rail — MD3 Expressive"
+        hint="Server-rendered links (aria-current) below; the demos toggle selection, expand the rail (FAB → extended FAB, section reveal) and open it modally over a scrim."
+      >
+        <div className="w-full overflow-hidden rounded-xl border border-outline-variant">
+          <NavigationBar aria-label="Server bar" itemLayout="vertical">
+            <NavigationBarItem
+              href="#home"
+              label="Home"
+              icon={<HomeOutlined />}
+              selectedIcon={<HomeFilled />}
+              selected
+            />
+            <NavigationBarItem
+              href="#chats"
+              label="Chats"
+              icon={<ChatOutlined />}
+              badge={7}
+            />
+            <NavigationBarItem
+              href="#alerts"
+              label="Alerts"
+              icon={<NotificationsOutlined />}
+              badge
+            />
+          </NavigationBar>
+        </div>
+        <NavigationBarDemo />
+        <div className="h-80 flex overflow-hidden rounded-xl border border-outline-variant">
+          <NavigationRail aria-label="Server rail" arrangement="center">
+            <NavigationRailItem
+              href="#home"
+              label="Home"
+              icon={<HomeOutlined />}
+              selectedIcon={<HomeFilled />}
+              selected
+            />
+            <NavigationRailItem
+              href="#chats"
+              label="Chats"
+              icon={<ChatOutlined />}
+              badge={7}
+            />
+            <NavigationRailItem
+              href="#alerts"
+              label="Alerts"
+              icon={<NotificationsOutlined />}
+            />
+          </NavigationRail>
+        </div>
+        <NavigationRailDemo />
+        <NavigationRailDemo modal />
       </Section>
 
       {/* @chatool/icons */}

@@ -553,6 +553,66 @@ method="dialog"` submits, and reconciling a dialog the browser closed itself.
   `matchMedia("(width < 600px)")` in JS (parts read `layout` from context).
   Page scroll lock is the shared `overlays/scroll-lock.ts` (a counter); focus
   helpers come from `overlays/focus.ts`. Keep class strings literal.
+- **App Bar family lives in `src/app-bars/`.** Published subpath `./app-bar`
+  (source `src/app-bars/app-bar/`) exports `AppBar`, `AppBarIconButton`,
+  `AppBarSearch`, `appBarVariants`, and their types. The view and barrel are
+  directive-free. The private `app-bar-scroll` entry observes only when a
+  scroll behavior is enabled. Keep the semantic heading in the expanded row,
+  with an aria-hidden visual copy in the compact row, and preserve the layout
+  footprint while scrolling. The search slot composes with the consuming
+  app's search view. Use `--md-comp-app-bar-*` tokens for overrides.
+- **Navigation family lives in `src/navigation/`.** Published subpaths:
+  `./navigation-bar` (source `src/navigation/navigation-bar/`: `NavigationBar`
+  (default) + `NavigationBarItem`) and `./navigation-rail` (source
+  `src/navigation/navigation-rail/`: `NavigationRail` (default) +
+  `NavigationRailItem`, `NavigationRailSection`, `NavigationRailFab`,
+  `NavigationRailMenuButton`, `useNavigationRail`) — the MD3 **Expressive**
+  flexible navigation bar (Compose `ShortNavigationBar`) and collapsed /
+  expanded / modal rail (Compose `WideNavigationRail`). Every number / role /
+  spring and its source (m3.material.io + spec art, Compose `NavigationItem.kt`
+  - `NavigationBar*` / `NavigationRail*` tokens, Material Web
+    `md-comp-nav-bar*` / `md-comp-nav-rail*`, MDC-Android Expressive styles) is in
+    `src/navigation/config.ts`. Both render **one shared, directive-free item**
+    (`navigation-item.tsx` + `navigation-item.types.ts`, inlined): one DOM (frame
+    → track with indicator + ripple, icon, start label, trailing badge; a
+    decorative top label) whose whole layout is **inherited `--_ni-*` locals** the
+    container sets — the bar per window class in literal `min-[600px]:` … maps
+    (`navigation-bar.variants.ts`), the rail per `data-expanded` /
+    `data-labels` (`navigation-rail.variants.ts`) — so a server-rendered item
+    morphs with its container through plain transitions (track `width`, frame
+    `height` / `margin`, top label `grid-template-rows` 1fr ⇄ 0fr, label
+    crossfades). Never move an item's layout into props or context. The **start
+    label is the accessible name** (folded with `max-width: 0` / opacity, never
+    `display: none`); the top label is `aria-hidden`. The icon badge is an inline
+    `Badge` placed with its own `--_ox` / `--_oy` / `--_h` locals inside a
+    fade-able wrapper (don't wrap the glyph in an anchored `Badge`: its own
+    transitions can't be faded from outside); the expanded rail swaps it for the
+    trailing copy. The indicator grows with `width` 0 ⇄ 100% (never `scale`).
+    `NavigationBar` is a **Server Component**; client islands, each its **own
+    internal `tsdown` entry**: the shared `ripple` (now with `hostSelector`, so a
+    press anywhere on the item ripples inside the indicator), `navigation-keys.tsx`
+    (arrow / Home / End focus movement, self-attaches to the `<nav>`) and
+    `navigation-bar-scroll.tsx` (`hideOnScroll`, toggles `data-scroll-hidden`).
+    `./navigation-rail` is a **directive-free barrel**: items, `NavigationRailSection`
+    and `NavigationRailFab` (a `size="small"` `elevation="none"` `Fab` that
+    re-sets the FAB's collapse locals under `group-data-[expanded=false]/nav-rail`)
+    are Server Components; `NavigationRail` is a server wrapper passing classes to
+    `navigation-rail-root.tsx` (client: the layout box carrying `data-expanded` /
+    `data-open` / `data-modal` / `data-hidden`, the layer, scrim, `<nav>`), whose
+    logic is `use-logic.ts` (`navigation-rail-logic`: controlled / uncontrolled
+    state, responsive `modal` via `matchMedia`, the auto expanded width from a
+    `ResizeObserver` → `--_nr-ew`, and the modal life cycle — the layer gets
+    `popover="manual"` + `showPopover()` only while modal-open (a closed
+    `[popover]` is `display: none`), the `<nav>` is pinned to the layout box's
+    rect, `lockScroll`, `pushEscapeLayer`, Tab cycling, collapse-on-select,
+    demote after `getAnimations()` settle). `navigation-rail-context.ts` and
+    `navigation-rail-menu-button.tsx` are their own entries too. **Keep every
+    client module a single module importing nothing from `config.ts` / the
+    variants files** (glyphs and classes live inside the menu button) — check
+    `dist/navigation-rail.mjs` imports `./navigation-rail-root.mjs` and
+    `./navigation-rail-menu-button.mjs`, not hashed chunks. Never add roles,
+    `tabIndex`, `aria-current` or key handlers to items by hand, never add a
+    `z-index` scale / portal for the modal rail, and keep class strings literal.
 - **Shared family config lives in one file, `src/buttons/config.ts`** (the XS–XL
   size scale, the shape/press-morph corners, and the class fragments — base /
   state layer / focus ring / disabled), plus `src/buttons/spinner.tsx` (the loading
