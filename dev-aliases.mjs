@@ -30,6 +30,13 @@ export const sourceAliases = {
     "icon-button",
     "index.tsx",
   ),
+  "@chatool/ui/split-button": pkg(
+    "ui",
+    "src",
+    "buttons",
+    "split-button",
+    "index.tsx",
+  ),
   "@chatool/ui/button-group": pkg(
     "ui",
     "src",
@@ -120,6 +127,13 @@ export const sourceAliases = {
     "src",
     "navigation",
     "navigation-rail",
+    "index.tsx",
+  ),
+  "@chatool/ui/adaptive-layout": pkg(
+    "ui",
+    "src",
+    "layouts",
+    "adaptive-layout",
     "index.tsx",
   ),
   // add one line per new @chatool/ui component subpath

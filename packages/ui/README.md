@@ -38,6 +38,7 @@ its only client part is the press ripple, a separate island (see
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@chatool/ui/button`            | `Button` (also `default`), `buttonVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `@chatool/ui/icon-button`       | `IconButton` (also `default`), `iconButtonVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `@chatool/ui/split-button`      | `SplitButton` (also `default`), `splitButtonVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `@chatool/ui/button-group`      | `ButtonGroup` (also `default`), `buttonGroupVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `@chatool/ui/fab`               | `Fab` (also `default`), `fabVariants`; types `FabProps`, `FabSize`, `FabColor`, `FabElevation`, `FabPlacement`, `FabWindowClass`, `FabResponsive`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `@chatool/ui/loading-indicator` | `LoadingIndicator` (also `default`), `loadingIndicatorVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -64,9 +65,10 @@ its only client part is the press ripple, a separate island (see
 | `@chatool/ui/app-bar`           | `AppBar` (also `default`), `AppBarIconButton`, `AppBarSearch`, `appBarVariants`; types `AppBarProps`, `AppBarClassNames`, `AppBarIconButtonProps`, `AppBarSearchProps`, `AppBarScrollBehavior`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `@chatool/ui/navigation-bar`    | `NavigationBar` (also `default`) + `NavigationBarItem`; `navigationBarVariants`; types `NavigationBarProps`, `NavigationBarItemProps`, `NavigationBarItemLayout`, `NavigationBarArrangement`, `NavigationBarPosition`, `NavigationItemBadge`, `NavigationResponsive`, `NavigationWindowClass`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `@chatool/ui/navigation-rail`   | `NavigationRail` (also `default`) + `NavigationRailItem`, `NavigationRailSection`, `NavigationRailFab`, `NavigationRailMenuButton`, `useNavigationRail`; `navigationRailVariants`, `navigationRailNavVariants`; types `NavigationRailProps`, `NavigationRailItemProps`, `NavigationRailSectionProps`, `NavigationRailFabProps`, `NavigationRailMenuButtonProps`, `NavigationRailArrangement`, `NavigationRailColor`, `NavigationRailIndicator`, `NavigationRailContextValue`, `NavigationItemBadge`, `NavigationResponsive`, `NavigationWindowClass`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `@chatool/ui/adaptive-layout`   | `AdaptiveLayout` (also `default`), `AdaptiveFeed`. Types `AdaptiveLayoutProps`, `AdaptiveFeedProps`, `AdaptiveLayoutPattern`, `AdaptiveLayoutClassNames`, and `AdaptivePane`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 > The MD3 button family ships the **common Button**, the **Icon button**, the
-> **Button group**, and the **FAB / extended FAB**.
+> **Button group**, **Split Button**, and the **FAB / extended FAB**.
 
 **`Button`** follows the Material 3 spec — **color is fixed per style**, there is
 no free color choice:
@@ -1197,6 +1199,94 @@ default (`decorative={false}` exposes it); `ListItemDragHandle` takes `label`
 (default `"Reorder"`) and `icon`; `ListDivider` takes `inset` (`middle` default,
 Compose's 16dp / 16dp) · `none` · `start` · `end`, `weight` and `decorative`.
 
+### Split Button (`@chatool/ui/split-button`)
+
+Split Button pairs one clearly labeled primary command with a menu of related
+alternatives. Use a short action label such as “Export PDF” so people know
+what the leading button will do. The trailing chevron opens the alternatives.
+Choose a menu button for workflows that begin by choosing from peer actions.
+[Material Design guidance](https://m3.material.io/components/split-button/guidelines)
+
+```tsx
+"use client";
+
+import DownloadOutlined from "@chatool/icons/DownloadOutlined";
+import { MenuItem } from "@chatool/ui/menu";
+import SplitButton from "@chatool/ui/split-button";
+
+export function ExportButton({
+  exportFile,
+}: {
+  exportFile: (format: "pdf" | "csv" | "json") => void;
+}) {
+  return (
+    <SplitButton
+      startIcon={<DownloadOutlined />}
+      actionProps={{ onClick: () => exportFile("pdf") }}
+      menuLabel="More export formats"
+      menu={
+        <>
+          <MenuItem onSelect={() => exportFile("csv")}>Export CSV</MenuItem>
+          <MenuItem onSelect={() => exportFile("json")}>Export JSON</MenuItem>
+        </>
+      }
+    >
+      Export PDF
+    </SplitButton>
+  );
+}
+```
+
+| Prop                                  | Default              | Behavior                                                                                            |
+| ------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------- |
+| `variant`                             | `"filled"`           | `"elevated"`, `"filled"`, `"tonal"`, `"outlined"`                                                   |
+| `size`                                | `"s"`                | `xs` / `s` / `m` / `l` / `xl`, with 32 / 40 / 56 / 96 / 136dp visual heights                        |
+| `children`, `startIcon`               | —                    | Primary action label and optional decorative icon                                                   |
+| `menuLabel`                           | required             | Localized, action-specific accessible name for the trigger and, by default, its menu                |
+| `menu`                                | required             | Related actions composed with `MenuItem`, groups, dividers, radio or checkbox items, and submenus   |
+| `actionProps`                         | —                    | Native button props and ref, including `type`, `formAction`, `onClick`, `disabled`, and `className` |
+| `triggerProps`                        | —                    | Menu button props and ref, including `disabled`, `className`, and additional event handlers         |
+| `menuProps`                           | —                    | Popup layout, variant, positioning, portal container, and focus callbacks                           |
+| `open`, `defaultOpen`, `onOpenChange` | uncontrolled, closed | Control or observe menu visibility                                                                  |
+| `disabled`                            | `false`              | Disables both buttons and closes an open menu                                                       |
+| `loading`, `loadingIndicator`         | `false`, spinner     | Blocks only the primary action while preserving the action's accessible name and dimensions         |
+| `dir`                                 | inherited            | Sets placement, shape, icon motion, and submenu direction for RTL or LTR                            |
+
+Remaining HTML attributes and `ref` go to the group wrapper. The primary
+button defaults to `type="button"`. Use `actionProps={{ type: "submit" }}` for
+a form submission.
+
+#### Customization
+
+Set `--md-comp-split-button-*` CSS variables on the group or in your theme.
+Paint overrides are `container-color`, `label-text-color`, `outline-color`,
+`state-layer-color`, and `focus-color`. Geometry overrides are `gap`, `height`,
+`inner-corner`, and `trailing-width`. `shape-duration`, `shape-easing`,
+`chevron-duration`, and `chevron-easing` customize motion. If you override the
+height below 48px, set `menuProps.sideOffset` to keep the 4px gap from the
+painted edge. The popup is portalled, so use `menuProps.className` or global
+Menu theme tokens to style it.
+
+#### Accessibility and rendering
+
+- Both native buttons expose separate keyboard stops and at least 48 × 48px
+  hit targets at the default root font size. Give an icon-only action an
+  `actionProps["aria-label"]`.
+- Enter, Space, and Arrow Down open the menu at its first item. Arrow Up
+  opens at its last item. The popup supports the Menu keyboard model,
+  including arrow navigation, typeahead, and submenus. Escape returns focus to
+  the trigger. Tab and Shift+Tab close the menu and continue from the trigger
+  in the page's tab order.
+- The trailing button exposes `aria-haspopup="menu"` and `aria-expanded`.
+  While open, the trailing visual rounds off and the chevron turns 180°.
+  Forced colors preserve segment boundaries and keyboard focus. Reduced
+  motion applies shape and icon changes immediately and suppresses ripples.
+- Split Button is a Client Component that can render from a Server Component.
+  Place callback props in a Client Component, or pass a form Server Action via
+  `actionProps.formAction`.
+  [Material accessibility guidance](https://m3.material.io/components/split-button/accessibility)
+  · [WAI-ARIA menu button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)
+
 ### Menu (`@chatool/ui/menu`)
 
 MD3 **Expressive vertical menus** — "a list of choices on a temporary surface" —
@@ -1596,6 +1686,146 @@ item, and **morphs** between them.
 | `collapsedLabels` / `indicator`                     | `true` _(default)_ · `false` (icon-only) / `hug` _(default)_ · `fill`                      |
 | `color` / `divider` / `elevated`                    | `surface` _(default)_ · `surface-container` · `transparent` / edge divider / level 1       |
 | `layoutClassName` / `className`                     | the layout box / the `<nav>`                                                               |
+
+### Adaptive layout (`@chatool/ui/adaptive-layout`)
+
+Use a **list–detail** layout for a collection and the selected item, a **supporting-pane**
+layout for primary content and contextual tools, or a **feed** for a browsable
+collection of cards. `pattern="split"` gives the two leading panes equal
+flexible tracks. `AdaptiveLayout` with only children uses a single flexible pane.
+
+| Available inline size | Class       | Default pane arrangement                             | Inline inset |
+| --------------------- | ----------- | ---------------------------------------------------- | ------------ |
+| < 600px               | Compact     | One column                                           | 16px         |
+| 600–839px             | Medium      | One column. Set `twoPaneAt="medium"` for two.        | 24px         |
+| 840–1199px            | Expanded    | Up to two side-by-side panes                         | 24px         |
+| 1200–1599px           | Large       | Up to two side-by-side panes                         | 24px         |
+| ≥ 1600px              | Extra-large | Two panes, or three when a tertiary pane is supplied | 24px         |
+
+The breakpoints follow Material's width classes in CSS pixels and apply to the
+scaffold's **own content-box width**. An embedded scaffold or one beside a
+navigation rail can therefore enter a smaller size class than the viewport.
+The 24px side-by-side spacer separates sibling panes. List–detail uses a
+leading fixed track and a flexible detail track. Supporting pane puts the
+flexible track first. The fixed track targets 360px at expanded and 412px
+at large and extra-large sizes. The medium opt-in targets up to 320px, capped
+at 45% of the available grid width so the main flow still has room. The tertiary
+track targets 400px and can shrink when needed.
+
+| Prop                                | Behavior                                                                                                                                                                                                                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `children`, `secondary`, `tertiary` | Render in reading order. Slot keys remain stable across changes in width or active pane. Pass `null` to remove a slot.                                                                                                                                                   |
+| `pattern`                           | `list-detail` (default), `supporting-pane`, or `split`.                                                                                                                                                                                                                  |
+| `activePane`                        | `primary` (default), `secondary`, or `tertiary`. A missing destination falls back to the first provided pane.                                                                                                                                                            |
+| `overflow`                          | `switch` (default) shows the active pane below the two-column threshold. With two columns, activating the tertiary pane puts it beside the first pane. `stack` keeps all supplied content visible, reflowing the third pane below the first row until three columns fit. |
+| `twoPaneAt`                         | `medium` (600px), `expanded` (840px, default), or `large` (1200px).                                                                                                                                                                                                      |
+| `inset`                             | `material` (default) or `none` when the parent already supplies horizontal spacing.                                                                                                                                                                                      |
+| `appearance`                        | `plain` (default) or `tonal` for Material surface roles and extra-large corners on the pane wrappers.                                                                                                                                                                    |
+| `animate`                           | Adds an entrance using Material's emphasized deceleration. Runs on browsers that support `@starting-style` and when reduced motion is off.                                                                                                                               |
+| `className`, `classNames`           | Style the root or the `grid`, `primary`, `secondary`, and `tertiary` wrappers. Put content padding on the pane or its children.                                                                                                                                          |
+
+```tsx
+import AdaptiveLayout, { AdaptiveFeed } from "@chatool/ui/adaptive-layout";
+
+<AdaptiveLayout
+  appearance="tonal"
+  activePane={selectedProject ? "secondary" : "primary"}
+  secondary={
+    <article className="p-6">
+      <a
+        href="/projects"
+        className="[display:var(--md-comp-adaptive-layout-single-pane-display)]"
+      >
+        All projects
+      </a>
+      {selectedProject ? (
+        <ProjectBrief project={selectedProject} />
+      ) : (
+        <p>Choose a project</p>
+      )}
+    </article>
+  }
+>
+  <ProjectList projects={projects} />
+</AdaptiveLayout>;
+
+<AdaptiveLayout
+  pattern="supporting-pane"
+  appearance="tonal"
+  overflow="stack"
+  secondary={<ReviewChecklist />}
+>
+  <ProjectBrief project={project} />
+</AdaptiveLayout>;
+
+<AdaptiveFeed minItemSize="16rem" maxColumns={4}>
+  {projects.map((project) => (
+    <ProjectCard key={project.id} project={project} />
+  ))}
+</AdaptiveFeed>;
+```
+
+`AdaptiveFeed` uses an intrinsic grid. It adds columns when the cards fit,
+stays within the configured column limit, and lets a single track shrink to
+fit narrow containers. Its defaults are a 240px preferred minimum, a 16px
+gap, and up to four columns. For a featured card, use a column span at a size
+where the required columns are available. Keep cards in reading order so
+their keyboard order matches their visual flow.
+
+#### Application integration
+
+- Keep selection and the current pane in application state or the route. For
+  a collection, keep an empty detail state on wide layouts and show the list
+  on narrow layouts until a selection is made. Route-based selection makes
+  deep links, refreshes, and browser Back work naturally.
+- `--md-comp-adaptive-layout-single-pane-display` resolves to `inline-flex`
+  below the two-column threshold and to `none` when the companion pane is
+  visible beside it. Use it for compact Back actions with `overflow="switch"`.
+  When changing panes hides the focused trigger, focus the destination heading
+  (with `tabIndex={-1}`). When returning to a list, restore focus to the
+  selected item. The Storybook example demonstrates both transitions.
+- Give panes meaningful content landmarks and headings. The scaffold uses
+  unlabelled wrappers, and CSS-hidden panes leave the accessibility tree and
+  tab order. It keeps their React state mounted. A portal renders outside
+  these wrappers, so close open overlays before hiding their originating pane.
+- Use document scrolling by default. For an app shell with independent scroll,
+  bound the grid's height and set `min-h-0 overflow-auto` on the specific pane
+  wrappers. Constrain wide data tables and code blocks inside their own
+  scrollable elements. Floating or modal content can use `Dialog` as a separate
+  component with its own focus and dismissal behavior.
+- The root establishes inline-size containment. Give it a track that can
+  grow (for example, a flex child with `flex-1 min-w-0`). Logical spacing and
+  grid positioning follow `dir`. Styling renders before hydration with the
+  same Tailwind setup as other Chatool components.
+
+Geometry can be themed on the root with `--md-comp-adaptive-layout-` followed
+by `compact-inset`, `wide-inset`, `compact-gap`, `wide-gap`,
+`medium-pane-size`, `expanded-pane-size`, `large-pane-size`, or
+`extra-pane-size`. Set `--md-comp-adaptive-feed-gap` on the feed to change
+both the rendered spacing and the intrinsic column calculation.
+
+#### Design references
+
+- Material's pane guidance covers fixed and flexible tracks, optional third
+  panes, and showing, hiding, or reflowing content as the available space
+  changes. [Scaffold panes](https://m3.material.io/foundations/layout/scaffold/panes)
+  · [Width classes and sizing](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes)
+- The canonical patterns distinguish changing a selection, working with
+  contextual tools, and browsing a card collection. Those relationships
+  determine what stays visible and what moves underneath or becomes a
+  separate destination. [List–detail](https://developer.android.com/develop/adaptive-apps/guides/list-detail)
+  · [Supporting pane](https://developer.android.com/develop/adaptive-apps/guides/build-a-supporting-pane-layout)
+  · [Feed](https://m3.material.io/foundations/layout/canonical-examples/feed)
+- Google's Expressive research identifies color, shape, size, motion, and
+  containment as tools for directing attention. The tonal variant applies
+  those roles to content hierarchy and the Storybook examples reserve stronger
+  color for selection and the next action. [Material 3 Expressive research](https://design.google/library/expressive-material-design-google-research)
+- The web implementation uses named container queries and preserves source
+  order as it reflows. Validate the full page at 320 CSS pixels and verify
+  that focus follows a meaningful sequence after navigation or resize.
+  [Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries)
+  · [WCAG reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
+  · [WCAG focus order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)
 
 ## Usage
 
@@ -3726,6 +3956,14 @@ collapsed rail is complete and an expanded one uses the 220dp minimum width.
   **toggle** (reflects `aria-pressed`, morphs round→square, swaps `selectedIcon`) —
   keep the label constant; omit `selected` for a plain button. Per-component tokens
   `--md-comp-icon-button-*`.
+- **`SplitButton`** (`@chatool/ui/split-button`): Expressive primary action and
+  related-action menu. Styles `elevated`, `filled` (default), `tonal`, `outlined`;
+  sizes XS–XL. Two native buttons with 48dp minimum targets. The trailing
+  button owns `aria-expanded`, the open shape, and the chevron rotation. Pass a
+  localized `menuLabel` and compose `menu` with `@chatool/ui/menu` parts.
+  `actionProps` and `triggerProps` configure the buttons independently. Client
+  component with controlled or uncontrolled menu state. Theme with
+  `--md-comp-split-button-*`.
 - **`ButtonGroup`** (`@chatool/ui/button-group`): the MD3 **Expressive**
   `role="group"` container for `Button`/`IconButton` children — pure **Server
   Component** (CSS-only interaction), owns no state. `variant` `standard`
@@ -4050,6 +4288,12 @@ icon label /></>}`, `NavigationRailSection label` for secondary destinations,
   `<li>`), and don't put a `z-index` / portal around a modal rail (it uses the
   top layer). Tokens `--md-comp-nav-bar-*` / `--md-comp-nav-rail-*` /
   `--md-comp-nav-*` (motion).
+- **`AdaptiveLayout` / `AdaptiveFeed`** (`@chatool/ui/adaptive-layout`, Server
+  Components) use CSS for adaptation. Compose list–detail, supporting, and split
+  layouts with `children` plus optional `secondary` and `tertiary` slots. Use
+  `activePane` for narrow navigation or `overflow="stack"` for reflow.
+  Breakpoints use container width. Keep routing, focus, and selection in the
+  app. Use `AdaptiveFeed` for intrinsic card columns.
 - Token **colors carry a `color:` hint** (`text-[color:var(--…)]`) so `cn`/
   tailwind-merge keeps them next to the typescale class instead of dropping them.
 - **Requires `@chatool/core`**: install it and import its CSS, or it renders

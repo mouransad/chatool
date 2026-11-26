@@ -8,6 +8,7 @@ import {
   IconButtonToggle,
 } from "./components/icon-button-toggle";
 import { ButtonGroupSingleSelect } from "./components/button-group-demo";
+import { SplitButtonDemo } from "./components/split-button-demo";
 import { ProgressDemo } from "./components/progress-demo";
 import { BadgeCounter, BadgeNavBar } from "./components/badge-demo";
 import { CheckboxParentChild } from "./components/checkbox-demo";
@@ -409,6 +410,13 @@ export default function Home() {
         <IconButton variant="tonal" disabled aria-label="Favorite">
           <FavoriteOutlined />
         </IconButton>
+      </Section>
+
+      <Section
+        title="Split button"
+        hint="Run the default export directly or open the menu for other formats."
+      >
+        <SplitButtonDemo />
       </Section>
 
       {/* Button group — standard (press squish: pressed expands, neighbors compress) */}

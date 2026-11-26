@@ -30,6 +30,16 @@
         "default": "./dist/icon-button.cjs"
       }
     },
+    "./split-button": {
+      "import": {
+        "types": "./dist/split-button.d.mts",
+        "default": "./dist/split-button.mjs"
+      },
+      "require": {
+        "types": "./dist/split-button.d.cts",
+        "default": "./dist/split-button.cjs"
+      }
+    },
     "./button-group": {
       "import": {
         "types": "./dist/button-group.d.mts",
@@ -279,6 +289,16 @@
       "require": {
         "types": "./dist/navigation-bar.d.cts",
         "default": "./dist/navigation-bar.cjs"
+      }
+    },
+    "./adaptive-layout": {
+      "import": {
+        "types": "./dist/adaptive-layout.d.mts",
+        "default": "./dist/adaptive-layout.mjs"
+      },
+      "require": {
+        "types": "./dist/adaptive-layout.d.cts",
+        "default": "./dist/adaptive-layout.cjs"
       }
     },
     "./navigation-rail": {

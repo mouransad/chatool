@@ -31,7 +31,9 @@ export const useControllableState = <T>(
     (next: T) => {
       if (!controlled) setInner(next);
       if (!Object.is(next, valueRef.current)) {
-        valueRef.current = next;
+        // A controlled owner can decline a request. Until it commits a new
+        // prop, repeating the same user action must still notify the owner.
+        if (!controlled) valueRef.current = next;
         onChangeRef.current?.(next);
       }
     },

@@ -41,6 +41,12 @@ Human docs: [docs/packages/ui.md](../../docs/packages/ui.md).
   is reachable only through its own subpath so the IDE auto-imports the subpath
   (e.g. `import Button from "@chatool/ui/button"`) instead of a root
   `@chatool/ui` barrel. Don't re-add `src/index.ts` or a `.` export.
+- **Adaptive layout** (`./adaptive-layout`, `src/layouts/adaptive-layout/`) ships
+  `AdaptiveLayout` and `AdaptiveFeed` as Server Components. Keep pane visibility
+  and track sizing in named container queries, and keep slots in DOM order
+  with stable keys. The app owns destinations, selection and history. Use
+  `--md-comp-adaptive-layout-*` for geometry and Material surface roles for
+  optional tonal containment. No viewport listeners or client directive.
 - **Icons live in [`@chatool/icons`](../icons/AGENTS.md)**, not here. Don't add
   an `src/icons/` back to this package.
 - All components import `cn` from `@chatool/utils` (a `dependency`,
@@ -88,6 +94,14 @@ Human docs: [docs/packages/ui.md](../../docs/packages/ui.md).
   (ESM + CJS). A `"use client"` island used **internally** (e.g. `ripple`) gets its
   own `tsdown` entry **without** an `exports` subpath, so its directive is preserved
   as a private client chunk.
+- **Split Button** (`./split-button`, `src/buttons/split-button/`) is a client
+  wrapper around two native buttons and the shared `Menu` primitives. Its four
+  styles and five sizes use Compose split-button geometry and Material's
+  hover/focus/pressed inner corner tokens. CSS paints shorter XS/S segments
+  inside 48dp hit targets. Only the trailing segment owns menu visibility and
+  the circular open shape. Keep the trigger's ARIA attributes tied to the Menu
+  root, position the popup 4dp from the painted segment by default, and keep
+  the leading button independent so it can submit a form.
 - **Loading family lives in `src/loading/`.** Published subpaths:
   `./loading-indicator` (source `src/loading/loading-indicator/`, the MD3 Expressive
   seven-shape morph, optionally `contained`, with `value` scrubbing the

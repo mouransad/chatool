@@ -27,6 +27,9 @@
       "@chatool/ui/icon-button": [
         "../../packages/ui/src/buttons/icon-button/index.tsx"
       ],
+      "@chatool/ui/split-button": [
+        "../../packages/ui/src/buttons/split-button/index.tsx"
+      ],
       "@chatool/ui/button-group": [
         "../../packages/ui/src/buttons/button-group/index.tsx"
       ],
@@ -81,6 +84,9 @@
       ],
       "@chatool/ui/navigation-bar": [
         "../../packages/ui/src/navigation/navigation-bar/index.tsx"
+      ],
+      "@chatool/ui/adaptive-layout": [
+        "../../packages/ui/src/layouts/adaptive-layout/index.tsx"
       ],
       "@chatool/ui/navigation-rail": [
         "../../packages/ui/src/navigation/navigation-rail/index.tsx"
