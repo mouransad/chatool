@@ -251,6 +251,16 @@
         "default": "./dist/list.cjs"
       }
     },
+    "./tree-view": {
+      "import": {
+        "types": "./dist/tree-view.d.mts",
+        "default": "./dist/tree-view.mjs"
+      },
+      "require": {
+        "types": "./dist/tree-view.d.cts",
+        "default": "./dist/tree-view.cjs"
+      }
+    },
     "./menu": {
       "import": {
         "types": "./dist/menu.d.mts",

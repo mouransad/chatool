@@ -90,6 +90,7 @@ export default defineChatoolConfig({
     // over the `list-root` client island (internal entry below), so a static
     // list renders in an RSC with no client code beyond the ripple.
     list: "src/lists/list/index.tsx",
+    "tree-view": "src/lists/tree-view/index.tsx",
     // The menu family (`src/menus/`). `./menu` is a client component (it is
     // built on Radix `DropdownMenu` / `ContextMenu` and owns open / checked
     // state): the directive sits on every view, hook, the context and the

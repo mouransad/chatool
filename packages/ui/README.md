@@ -60,6 +60,7 @@ its only client part is the press ripple, a separate island (see
 | `@chatool/ui/tabs`              | `Tabs` (also `default`) + `TabList`, `Tab`, `TabPanels`, `TabPanel`; `tabsVariants`, `tabListVariants`, `tabScrollerVariants`, `tabScrollButtonVariants`, `tabVariants`, `tabContentVariants`, `tabIconVariants`, `tabLabelVariants`, `tabIndicatorVariants`, `tabPanelsVariants`, `tabPanelVariants`; types `TabsProps`, `TabListProps`, `TabProps`, `TabPanelsProps`, `TabPanelProps`, `TabBadge`, `TabsVariant`, `TabsLayout`, `TabsAlignment`, `TabsIconPosition`, `TabsIndicatorMotion`, `TabsActivationMode`, `TabsChangeReason`, `TabsChangeDetails`, `TabPanelsTransition`, `TabListClassNames`, `TabClassNames`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `@chatool/ui/snackbar`          | `Snackbar` (also `default`) + `SnackbarHost`, `SnackbarAction`, `SnackbarDismissAction`; `snackbar()` (global imperative API: `.update`, `.dismiss`, `.clear`, `.promise`, `.queue`), `createSnackbarQueue`, `useSnackbar`; `snackbarVariants`, `snackbarHostVariants`; types `SnackbarProps`, `SnackbarHostProps`, `SnackbarActionProps`, `SnackbarDismissActionProps`, `SnackbarOptions`, `SnackbarData`, `SnackbarHandle`, `SnackbarQueue`, `SnackbarQueueState`, `SnackbarFunction`, `SnackbarDuration`, `SnackbarCloseReason`, `SnackbarStrategy`, `SnackbarSwipeDirection`, `SnackbarPoliteness`, `SnackbarAnchor`, `SnackbarPromiseMessages`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `@chatool/ui/list`              | `List` (also `default`) + `ListItem`, `ListItemExpandable`, `ListItemIcon`, `ListItemAvatar`, `ListItemImage`, `ListItemVideo`, `ListItemDragHandle`, `ListDivider`; `listVariants`, `listItemVariants`, `listItemIconVariants`, `listItemAvatarVariants`, `listItemImageVariants`, `listItemVideoVariants`, `listItemDragHandleVariants`; types `ListProps`, `ListItemProps`, `ListItemContentProps`, `ListItemClassNames`, `ListItemExpandableProps`, `ListItemIconProps`, `ListItemAvatarProps`, `ListItemImageProps`, `ListItemVideoProps`, `ListItemDragHandleProps`, `ListDividerProps`, `ListVariant`, `ListDensity`, `ListSelectionMode`, `ListNavigation`, `ListItemControlPosition`, `ListItemAlign`, `ListReorderEvent`, `ListReorderAnnouncements`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `@chatool/ui/tree-view`         | `TreeView` (also `default`), `treeViewVariants` and types `TreeViewProps`, `TreeViewItem`, `TreeViewClassNames`, `TreeViewRenderState`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `@chatool/ui/menu`              | `Menu` (also `default`) + `ContextMenu`, `MenuTrigger`, `ContextMenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuGroup`, `MenuLabel`, `MenuDivider`, `MenuSub`, `MenuSubTrigger`, `MenuSubContent`; `menuContentVariants`, `menuGroupVariants`, `menuItemVariants`, `menuLabelVariants`, `menuDividerVariants`; types `MenuProps`, `ContextMenuProps`, `MenuTriggerProps`, `ContextMenuTriggerProps`, `MenuContentProps`, `MenuItemProps`, `MenuItemSlots`, `MenuCheckboxItemProps`, `MenuCheckedState`, `MenuRadioGroupProps`, `MenuRadioItemProps`, `MenuGroupProps`, `MenuLabelProps`, `MenuDividerProps`, `MenuSubProps`, `MenuSubTriggerProps`, `MenuSubContentProps`, `MenuVariant`, `MenuLayout`, `MenuDensity`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `@chatool/ui/dialog`            | `Dialog` (also `default`) + `DialogTrigger`, `DialogContent`, `DialogIcon`, `DialogHeadline`, `DialogHeader`, `DialogBody`, `DialogSupportingText`, `DialogActions`, `DialogAction`, `DialogClose`, `DialogCloseButton`, `DialogForm`, `DialogHost`; `dialog` (imperative `confirm` / `alert` / `show` / `close` / `closeAll`), `createDialogStore`, `useDialog`; `dialogLayerVariants`, `dialogScrimVariants`, `dialogSurfaceVariants`, `dialogContainerVariants`, `dialogIconVariants`, `dialogHeadlineVariants`, `dialogHeaderVariants`, `dialogBodyVariants`, `dialogBodyWrapperVariants`, `dialogDividerVariants`, `dialogSupportingTextVariants`, `dialogActionsVariants`, `dialogCloseButtonVariants`; types `DialogProps`, `DialogTriggerProps`, `DialogContentProps`, `DialogIconProps`, `DialogHeadlineProps`, `DialogHeaderProps`, `DialogBodyProps`, `DialogSupportingTextProps`, `DialogActionsProps`, `DialogActionProps`, `DialogCloseProps`, `DialogCloseButtonProps`, `DialogFormProps`, `DialogHostProps`, `DialogApi`, `DialogChangeReason`, `DialogChangeDetails`, `DialogInitialFocus`, `DialogReturnFocus`, `DialogVariant`, `DialogLayout`, `DialogPosition`, `DialogDensity`, `DialogOptions`, `DialogActionOptions`, `DialogConfirmOptions`, `DialogAlertOptions`, `DialogHandle`, `DialogEntry`, `DialogStore` |
 | `@chatool/ui/app-bar`           | `AppBar` (also `default`), `AppBarIconButton`, `AppBarSearch`, `appBarVariants`; types `AppBarProps`, `AppBarClassNames`, `AppBarIconButtonProps`, `AppBarSearchProps`, `AppBarScrollBehavior`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -1083,6 +1084,91 @@ The spec, as implemented:
 `actionOnNewLine` (`"auto"` · `true` · `false`), `maxLines` (line clamp with an
 ellipsis). `SnackbarAction` is `Button` (text, `s`) with the snackbar colors;
 `SnackbarDismissAction` takes `label`, `tooltip` and icon-button props.
+
+### Tree View (`@chatool/ui/tree-view`)
+
+Use Tree View for file explorers, nested catalogs, and other interfaces where
+people repeatedly explore and act on a hierarchy. Google's Material 3 catalog
+has no standalone Tree View. This component adapts the 2px segmented gaps,
+shape changes, and tonal selection of the Expressive List. It uses tonal
+contrast for hierarchy and a fast spatial spring for the disclosure indicator.
+[Material 3 Expressive List](https://m3.material.io/components/lists/overview),
+[Material motion](https://m3.material.io/styles/motion).
+
+```tsx
+import TreeView, { type TreeViewItem } from "@chatool/ui/tree-view";
+
+const items: readonly TreeViewItem[] = [
+  {
+    id: "projects",
+    label: "Projects",
+    selectable: false,
+    children: [
+      { id: "brief", label: "Design brief", supportingText: "Updated today" },
+      { id: "notes", label: "Research notes" },
+    ],
+  },
+  { id: "archive", label: "Archive", disabled: true },
+];
+
+<TreeView
+  aria-label="Workspace files"
+  items={items}
+  defaultExpandedIds={["projects"]}
+  defaultSelectedIds={["brief"]}
+  selectionMode="single"
+/>;
+```
+
+| Prop                                      | Behavior                                                                                                                                                                                                                              |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`                                   | Nested `TreeViewItem` data. Use stable IDs unique across the tree and replace arrays and items when updating them. Items support decorative `icon` and `trailing` slots, `supportingText`, and `current` for the current destination. |
+| `variant`, `density`                      | `segmented` (default) or `standard`. Choose `comfortable` (default) or `compact`. Rows in both densities retain 48px targets when a coarse pointer is present.                                                                        |
+| `selectionMode`                           | `none` (default), `single`, or `multiple`. Selection applies to individual items. Use `selectable: false` to exclude organizational folders.                                                                                          |
+| `expandedIds` / `defaultExpandedIds`      | Control expansion or set its initial state. `onExpandedChange` receives the next branch IDs.                                                                                                                                          |
+| `selectedIds` / `defaultSelectedIds`      | Control selection or set its initial state. `onSelectionChange` receives the next IDs. Selection persists when a branch is collapsed.                                                                                                 |
+| `onItemAction`                            | Row click and Enter call this for enabled items. A selectable row also updates selection. A branch with neither selection nor an action handler toggles when activated. The chevron is a separate pointer target for expansion.       |
+| `renderLabel`, `classNames`, `showGuides` | Render a custom visible label with access to the item's level, selection, expansion, and disabled state. Target parts with `classNames` or their `data-slot` attributes. Set `showGuides={false}` to hide guide lines.                |
+| `getLoadingMessage`, `emptyState`         | Localize the live announcement for a loading branch. Render an explanation or action beside an empty tree.                                                                                                                            |
+| Native `ul` props                         | Pass an accessible name, `ref`, `dir`, `lang`, and standard event props. Call `preventDefault()` in a custom `onKeyDown` to override a built-in shortcut.                                                                             |
+
+#### Accessibility and rendering
+
+- Name the tree with `aria-labelledby` or `aria-label`. The item's `label`
+  provides its accessible name and typeahead text. Supporting text provides its
+  description. Keep row slots presentational and put independent controls in
+  a toolbar or details pane.
+- Tab enters at the first visible selected item or the first row, then returns
+  to the most recently focused visible row. Up and Down move through visible
+  items without changing selection. Right opens a branch or moves to its first
+  child. Left closes a branch or moves to its parent. These keys mirror in RTL.
+  Home and End jump to the first or last row. Type a label prefix to move focus,
+  repeat a letter to cycle through matches, or press `*` to open sibling branches.
+- Space selects a row or toggles a branch without selection. In multiple mode,
+  Shift with Up, Down, Space, or click selects a visible range. Ctrl/Cmd+A adds
+  all selectable visible rows. Disabled items can receive focus so users can
+  discover them. Actions on them and their descendants are disabled.
+  [WAI-ARIA Tree View pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/).
+- Use `hasChildren: true` before a branch's children are available. Start the
+  request from `onExpandedChange`, set `loading` on that branch, and replace its
+  `children` when the data arrives. Clear `hasChildren` if an empty result should
+  become a leaf. The application owns fetching, caching, and recovery.
+- The client component renders its initial visible tree during server rendering.
+  Pass event handlers and render callbacks from a client component. Collapsed
+  descendants leave the DOM. If an update hides the row with keyboard focus,
+  focus moves to the closest visible ancestor or a visible row.
+
+#### Customization
+
+Apply the suffixes below to `--md-comp-tree-view-` on the root or a containing
+element. Colors follow the active Material light or dark scheme.
+
+| Part     | Token suffixes                                                                                                                                                                                                                |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Geometry | `indent`, `max-indent`, `disclosure-target-size`, `row-height`, `supporting-row-height`, `segmented-gap`                                                                                                                      |
+| Shapes   | `inner-shape`, `outer-shape`, `hover-shape`, `active-shape`                                                                                                                                                                   |
+| Color    | `container-color`, `label-color`, `supporting-text-color`, `selected-container-color`, `selected-label-color`, `disclosure-color`, `expanded-disclosure-color`, `focus-color`, `guide-color`, `disabled-opacity` (percentage) |
+| Motion   | `spatial-duration`, `spatial-easing`, `effects-duration`, `effects-easing`                                                                                                                                                    |
 
 ### List (`@chatool/ui/list`)
 
@@ -4509,6 +4595,11 @@ success, error })`; same `id` updates in place; `replace: true` /
   show the outcome inline. Don't render two hosts on the same queue, don't move
   focus to snackbars yourself, don't add live regions around them. Tokens
   `--md-comp-snackbar-*`.
+- **`TreeView`** (`@chatool/ui/tree-view`, client) accepts nested `items` with
+  stable IDs. Name the root and keep the row slots presentational. Control
+  expansion via `expandedIds` and selection via `selectedIds` when the
+  application owns that state. Use `hasChildren` and `loading` for branches
+  fetched on demand. Theme with `--md-comp-tree-view-*` tokens.
 - **`List`** (`@chatool/ui/list`): `List` + `ListItem` (Server Component) +
   `ListItemExpandable`, `ListItemIcon` / `ListItemAvatar` / `ListItemImage` /
   `ListItemVideo`, `ListItemDragHandle`, `ListDivider`. Rows: `children` (the

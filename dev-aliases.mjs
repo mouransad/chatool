@@ -112,6 +112,7 @@ export const sourceAliases = {
     "index.tsx",
   ),
   "@chatool/ui/list": pkg("ui", "src", "lists", "list", "index.tsx"),
+  "@chatool/ui/tree-view": pkg("ui", "src", "lists", "tree-view", "index.tsx"),
   "@chatool/ui/menu": pkg("ui", "src", "menus", "menu", "index.tsx"),
   "@chatool/ui/dialog": pkg("ui", "src", "dialogs", "dialog", "index.tsx"),
   "@chatool/ui/app-bar": pkg("ui", "src", "app-bars", "app-bar", "index.tsx"),

@@ -10,6 +10,7 @@ import {
 } from "./components/icon-button-toggle";
 import { ButtonGroupSingleSelect } from "./components/button-group-demo";
 import { DataTableDemo } from "./components/data-table-demo";
+import { TreeViewDemo } from "./components/tree-view-demo";
 import { PaginationDemo } from "./components/pagination-demo";
 import { SplitButtonDemo } from "./components/split-button-demo";
 import { ProgressDemo } from "./components/progress-demo";
@@ -1639,6 +1640,10 @@ export default async function Home({
         <ListSingleSelect />
         <ListMultiSelect />
         <ListReorder />
+      </Section>
+
+      <Section title="Tree View" hint="Browse a workspace and open a document.">
+        <TreeViewDemo />
       </Section>
 
       {/* @chatool/ui/menu — rendered straight from this Server Component */}

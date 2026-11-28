@@ -475,6 +475,12 @@ Human docs: [docs/packages/ui.md](../../docs/packages/ui.md).
   hosts respond to their pane. Never move focus to a snackbar on show, never add
   `aria-live` to the surface (the announcer does it), never render two hosts on
   one queue.
+- **Tree View** (`./tree-view`, `src/lists/tree-view/`) is a client component
+  with nested `treeitem` and `group` semantics. Keep roving focus, expansion,
+  and selection independent. Render expanded descendants only and restore
+  focus to a visible ancestor when controlled updates hide the focused item.
+  The Expressive List springs and Material tokens style the rows. Keep slots
+  noninteractive and stable item IDs unique across the whole tree.
 - **List family lives in `src/lists/`.** Published subpath: `./list` (source
   `src/lists/list/`), shipping `List` (default) + `ListItem`,
   `ListItemExpandable`, `ListItemIcon`, `ListItemAvatar`, `ListItemImage`,
