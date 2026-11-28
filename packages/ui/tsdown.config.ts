@@ -121,6 +121,8 @@ export default defineChatoolConfig({
     // modal, width measurement); `NavigationRailMenuButton` is the
     // `navigation-rail-menu-button` client island.
     "navigation-rail": "src/navigation/navigation-rail/index.tsx",
+    // Interactive native table with sorting, selection and pagination.
+    "data-table": "src/tables/data-table/index.tsx",
     // Material adaptive pane scaffold and feed grid. Both are server-safe.
     "adaptive-layout": "src/layouts/adaptive-layout/index.tsx",
     // INTERNAL chunk (no `exports` entry — not a public subpath). The press

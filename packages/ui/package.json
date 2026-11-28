@@ -291,6 +291,16 @@
         "default": "./dist/navigation-bar.cjs"
       }
     },
+    "./data-table": {
+      "import": {
+        "types": "./dist/data-table.d.mts",
+        "default": "./dist/data-table.mjs"
+      },
+      "require": {
+        "types": "./dist/data-table.d.cts",
+        "default": "./dist/data-table.cjs"
+      }
+    },
     "./adaptive-layout": {
       "import": {
         "types": "./dist/adaptive-layout.d.mts",
@@ -319,6 +329,7 @@
     "prepack": "node ../../scripts/gen-llms.mjs ."
   },
   "dependencies": {
+    "@chatool/icons": "workspace:^",
     "@chatool/utils": "workspace:^",
     "@floating-ui/dom": "^1.7.6",
     "class-variance-authority": "^0.7.1",

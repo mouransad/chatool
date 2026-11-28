@@ -129,6 +129,13 @@ export const sourceAliases = {
     "navigation-rail",
     "index.tsx",
   ),
+  "@chatool/ui/data-table": pkg(
+    "ui",
+    "src",
+    "tables",
+    "data-table",
+    "index.tsx",
+  ),
   "@chatool/ui/adaptive-layout": pkg(
     "ui",
     "src",

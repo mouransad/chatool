@@ -227,6 +227,9 @@ importers:
 
   packages/ui:
     dependencies:
+      '@chatool/icons':
+        specifier: workspace:^
+        version: link:../icons
       '@chatool/utils':
         specifier: workspace:^
         version: link:../utils

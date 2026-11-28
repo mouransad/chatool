@@ -41,6 +41,13 @@ Human docs: [docs/packages/ui.md](../../docs/packages/ui.md).
   is reachable only through its own subpath so the IDE auto-imports the subpath
   (e.g. `import Button from "@chatool/ui/button"`) instead of a root
   `@chatool/ui` barrel. Don't re-add `src/index.ts` or a `.` export.
+- **Data Table** (`./data-table`, `src/tables/data-table/`) is a client
+  component with native table markup. Keep sort state on the active `th`,
+  selection on native checkboxes keyed by stable row IDs, and pagination
+  controls outside the scroll area. Local data is sorted before slicing
+  pages. Server mode preserves the supplied order and page, with only the
+  visible eligible rows affected by its header checkbox. Use the existing
+  Material controls and `--md-comp-data-table-*` tokens for styling.
 - **Adaptive layout** (`./adaptive-layout`, `src/layouts/adaptive-layout/`) ships
   `AdaptiveLayout` and `AdaptiveFeed` as Server Components. Keep pane visibility
   and track sizing in named container queries, and keep slots in DOM order

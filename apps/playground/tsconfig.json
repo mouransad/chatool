@@ -85,6 +85,9 @@
       "@chatool/ui/navigation-bar": [
         "../../packages/ui/src/navigation/navigation-bar/index.tsx"
       ],
+      "@chatool/ui/data-table": [
+        "../../packages/ui/src/tables/data-table/index.tsx"
+      ],
       "@chatool/ui/adaptive-layout": [
         "../../packages/ui/src/layouts/adaptive-layout/index.tsx"
       ],

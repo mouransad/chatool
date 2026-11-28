@@ -66,6 +66,7 @@ its only client part is the press ripple, a separate island (see
 | `@chatool/ui/navigation-bar`    | `NavigationBar` (also `default`) + `NavigationBarItem`; `navigationBarVariants`; types `NavigationBarProps`, `NavigationBarItemProps`, `NavigationBarItemLayout`, `NavigationBarArrangement`, `NavigationBarPosition`, `NavigationItemBadge`, `NavigationResponsive`, `NavigationWindowClass`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `@chatool/ui/navigation-rail`   | `NavigationRail` (also `default`) + `NavigationRailItem`, `NavigationRailSection`, `NavigationRailFab`, `NavigationRailMenuButton`, `useNavigationRail`; `navigationRailVariants`, `navigationRailNavVariants`; types `NavigationRailProps`, `NavigationRailItemProps`, `NavigationRailSectionProps`, `NavigationRailFabProps`, `NavigationRailMenuButtonProps`, `NavigationRailArrangement`, `NavigationRailColor`, `NavigationRailIndicator`, `NavigationRailContextValue`, `NavigationItemBadge`, `NavigationResponsive`, `NavigationWindowClass`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `@chatool/ui/adaptive-layout`   | `AdaptiveLayout` (also `default`), `AdaptiveFeed`. Types `AdaptiveLayoutProps`, `AdaptiveFeedProps`, `AdaptiveLayoutPattern`, `AdaptiveLayoutClassNames`, and `AdaptivePane`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `@chatool/ui/data-table`        | `DataTable` (also `default`), `dataTableVariants`; types `DataTableProps`, `DataTableColumn`, `DataTableSelection`, `DataTableSort`, `DataTableSortValue`, `DataTableSortDirection`, `DataTablePage`, `DataTablePagination`, `DataTableRange`, `DataTableMessages`, and `DataTableClassNames`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 > The MD3 button family ships the **common Button**, the **Icon button**, the
 > **Button group**, **Split Button**, and the **FAB / extended FAB**.
@@ -1826,6 +1827,114 @@ both the rendered spacing and the intrinsic column calculation.
   [Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries)
   · [WCAG reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
   · [WCAG focus order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)
+
+### Data Table (`@chatool/ui/data-table`)
+
+Use a data table to compare values across records. Chatool uses the structure
+and default 56px header / 52px row heights from Google's
+[Material data-table guidance](https://m2.material.io/go/design-data-tables/),
+with [Material 3 color roles](https://m3.material.io/styles/color/the-color-system),
+Expressive shape, typography and motion. The
+[Material Web roadmap](https://github.com/material-components/material-web/blob/main/docs/roadmap.md)
+lists Data Table among its unbuilt components.
+
+```tsx
+"use client";
+
+import DataTable, { type DataTableColumn } from "@chatool/ui/data-table";
+
+type Order = { id: string; vendor: string; items: number };
+
+const columns: DataTableColumn<Order>[] = [
+  {
+    id: "vendor",
+    header: "Vendor",
+    rowHeader: true,
+    cell: (order) => order.vendor,
+    sort: (order) => order.vendor,
+  },
+  {
+    id: "items",
+    header: "Items",
+    numeric: true,
+    cell: (order) => order.items,
+    sort: (order) => order.items,
+  },
+];
+
+export default function OrdersTable({ orders }: { orders: Order[] }) {
+  return (
+    <DataTable
+      caption="Purchase orders"
+      rows={orders}
+      columns={columns}
+      getRowId={(order) => order.id}
+      defaultSort={{ columnId: "items", direction: "descending" }}
+      selection={{ getRowLabel: (order) => `order ${order.id}` }}
+      pagination={{ pageSizeOptions: [10, 25, 50] }}
+      stickyHeader
+      maxHeight={440}
+    />
+  );
+}
+```
+
+| Prop                                                   | Behavior                                                                                                                                                                                                                                                |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `caption`, `hideCaption`, `toolbar`                    | The caption always names the table. Hide its visible copy with `hideCaption`. The toolbar accepts search, filters, export, or other persistent controls.                                                                                                |
+| `rows`, `columns`, `getRowId`                          | Supply data and a unique, stable string ID for each row. Columns have a unique `id`, a `header`, and a `cell(row)` renderer. Use `headerLabel` for icon-only headings and `rowHeader` for each row's identifying cell.                                  |
+| Column presentation                                    | `numeric` enables tabular figures and end alignment. `align` overrides alignment. `width`, `nowrap`, `headerClassName`, and `cellClassName` customize individual columns.                                                                               |
+| `sort`, `defaultSort`, `onSortChange`, `manualSorting` | Use a controlled sort or initialize built-in state. Click, Enter, or Space toggles between ascending and descending. `sortFirstDirection` sets the initial direction per column. Pass controlled `sort={null}` to restore the order supplied in `rows`. |
+| `selection`                                            | Adds native checkboxes. Provide `getRowLabel` and optionally `isRowSelectable`, `selectedIds` or `defaultSelectedIds`, `onChange`, and `actions(ids)`. The contextual toolbar shows the count and lets users clear the full selection.                  |
+| `pagination`                                           | Opt in with `{}` for built-in 10-row pages. Set `defaultState` or pass `state` with `onChange`. Page indexes start at zero. Supply `pageSizeOptions: []` to hide the size selector.                                                                     |
+| `appearance`, `density`                                | `filled` (default) or `outlined`. Body row minimums are `compact` (48px), `standard` (52px, default) and `comfortable` (64px). Content can wrap and increase row height.                                                                                |
+| `stickyHeader`, `maxHeight`, `minWidth`                | Bound the scroll area with `maxHeight` for a vertically sticky header. `minWidth` can preserve readable column widths on narrow screens. The toolbar and footer wrap and stay outside the scroll area.                                                  |
+| `loading`, `error`, `emptyState`                       | Loading shows indeterminate progress and keeps supplied rows visible. Pass error or empty content as JSX, including recovery controls. Clear an error when retrying.                                                                                    |
+| `locale`, `messages`, `dir`                            | `locale` defaults to `en` for deterministic formatting and collation. Override messages to translate controls, status and ranges. Use `dir="rtl"` to mirror alignment and pagination. Format individual cell values in their renderers.                 |
+| `className`, `classNames`, `tableProps`                | Style the root or individual slots and pass native table attributes such as `id` and `aria-describedby`.                                                                                                                                                |
+
+**Sorting and pagination.** Provide a column `sort(row)` accessor that returns the
+raw value. Text uses locale-aware natural sorting, ties retain input order, and
+missing or invalid values come last in either direction. An explicit
+`sort: { compare: (a, b) => number }` controls comparison. Local sorting runs
+before page slicing and resets local pagination to the first page. A shrinking
+dataset clamps an out-of-range local page. Filter `rows` in the application and
+reset a controlled page when its query changes.
+
+Use `pagination={{ mode: "server", state: page, onChange: setPage, totalRows }}`
+when the backend returns a page. Supply the full result count when known, or
+`hasNextPage` for an unknown total. Server pagination automatically preserves the
+server's sorting and row order. Declare sortable server columns with `sort: true`,
+and handle `sort` / `onSortChange` in the query owner. When a sort or filter changes,
+request page zero and commit the returned rows and page metadata together.
+`manualSorting` also supports externally ordered data without server pagination.
+
+**Selection and accessibility.** The header checkbox toggles eligible rows on the
+visible page. The mixed state means only some eligible rows on that page are
+selected. IDs persist across pages and filters. A controlled owner can reconcile
+selection after mutations or explicitly clear it on a dataset change. Keep custom
+controls keyboard operable and handle focus when removing rows that contain the
+currently focused element. The table uses native `caption`, `th`, and `td`, one
+`aria-sort` attribute on the active column header, and a labeled scroll region
+when it overflows. Loading, range, and selection updates are announced without
+moving focus. See the WAI
+[sortable table example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/)
+and [reflow guidance](https://www.w3.org/WAI/WCAG22/Understanding/reflow).
+
+**Rendering.** Data Table is a client component with server-rendered initial
+markup. In the Next.js App Router, define column renderers and event callbacks in
+a client wrapper and pass the wrapper serializable data from the server.
+
+**Customization.** Override these properties on the root, with the prefix
+`--md-comp-data-table-`:
+
+| Property suffix                                                                 | Purpose                                                                          |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `container-color`, `container-shape`, `text-color`                              | Container surface, radius and content color.                                     |
+| `header-color`, `header-text-color`, `header-height`                            | Header roles and minimum height. Use an opaque header color with `stickyHeader`. |
+| `row-min-height`, `cell-inline-padding`, `cell-block-padding`                   | Row geometry and cell insets.                                                    |
+| `selection-color`, `selection-text-color`                                       | Contextual toolbar colors.                                                       |
+| `selected-row-color`, `selected-row-text-color`, `divider-color`, `focus-color` | Selected row, separators and focus indicator.                                    |
 
 ## Usage
 
@@ -4288,6 +4397,12 @@ icon label /></>}`, `NavigationRailSection label` for secondary destinations,
   `<li>`), and don't put a `z-index` / portal around a modal rail (it uses the
   top layer). Tokens `--md-comp-nav-bar-*` / `--md-comp-nav-rail-*` /
   `--md-comp-nav-*` (motion).
+- **`DataTable`** (`@chatool/ui/data-table`, client) uses native table markup.
+  Define column renderers in a client module and use stable row IDs. Local
+  sorting happens before pagination. Server pagination keeps supplied rows
+  in order and delegates page and sort changes to the query owner. The header
+  checkbox acts on eligible rows on the visible page, while selected IDs can
+  persist across pages. Theme with `--md-comp-data-table-*` tokens.
 - **`AdaptiveLayout` / `AdaptiveFeed`** (`@chatool/ui/adaptive-layout`, Server
   Components) use CSS for adaptation. Compose list–detail, supporting, and split
   layouts with `children` plus optional `secondary` and `tertiary` slots. Use
