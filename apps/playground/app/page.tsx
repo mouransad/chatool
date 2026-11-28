@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { cn } from "@chatool/utils";
 
 import { ThemeToggle } from "./components/theme-toggle";
@@ -9,6 +10,7 @@ import {
 } from "./components/icon-button-toggle";
 import { ButtonGroupSingleSelect } from "./components/button-group-demo";
 import { DataTableDemo } from "./components/data-table-demo";
+import { PaginationDemo } from "./components/pagination-demo";
 import { SplitButtonDemo } from "./components/split-button-demo";
 import { ProgressDemo } from "./components/progress-demo";
 import { BadgeCounter, BadgeNavBar } from "./components/badge-demo";
@@ -30,6 +32,7 @@ import {
   NavigationRailDemo,
 } from "./components/navigation-demo";
 import NavigationBar, { NavigationBarItem } from "@chatool/ui/navigation-bar";
+import Pagination from "@chatool/ui/pagination";
 import NavigationRail, {
   NavigationRailItem,
 } from "@chatool/ui/navigation-rail";
@@ -179,7 +182,14 @@ function Art({
   );
 }
 
-export default function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ archivePage?: string | string[] }>;
+}) {
+  const { archivePage } = await searchParams;
+  const archivePageNumber =
+    typeof archivePage === "string" ? Number(archivePage) : 1;
   return (
     <main className="max-w-3xl space-y-8 p-8 mx-auto">
       <header className="flex items-center justify-between">
@@ -425,6 +435,25 @@ export default function Home() {
         hint="Sort purchase orders, select rows across pages, or filter by vendor."
       >
         <DataTableDemo />
+      </Section>
+
+      <Section
+        title="Pagination"
+        hint="Numbered navigation adapts to its container. Sequential navigation works when the total is unknown."
+      >
+        <PaginationDemo />
+        <div id="paginated-archive" className="gap-2 grid w-full">
+          <p className="text-body-medium text-on-surface-variant">
+            Archive links
+          </p>
+          <Pagination
+            aria-label="Archive pages"
+            page={archivePageNumber}
+            pageCount={12}
+            getPageHref={(page) => `?archivePage=${page}#paginated-archive`}
+            renderLink={(props) => <Link {...props} scroll={false} />}
+          />
+        </div>
       </Section>
 
       {/* Button group — standard (press squish: pressed expands, neighbors compress) */}

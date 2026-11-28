@@ -41,6 +41,13 @@ Human docs: [docs/packages/ui.md](../../docs/packages/ui.md).
   is reachable only through its own subpath so the IDE auto-imports the subpath
   (e.g. `import Button from "@chatool/ui/button"`) instead of a root
   `@chatool/ui` barrel. Don't re-add `src/index.ts` or a `.` export.
+- **Pagination** (`./pagination`, `src/navigation/pagination/`) is a Server
+  Component for URL destinations and a shared component for controlled
+  `onPageChange` navigation inside a client tree. Keep its native links or
+  buttons, one-based pages, stable page keys, and `aria-current="page"`.
+  Known totals can show numbered links or a compact summary. Unknown totals
+  use sequential controls. CSS container queries own the responsive switch.
+  The shared ripple is its only client island in link mode.
 - **Data Table** (`./data-table`, `src/tables/data-table/`) is a client
   component with native table markup. Keep sort state on the active `th`,
   selection on native checkboxes keyed by stable row IDs, and pagination

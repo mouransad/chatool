@@ -301,6 +301,16 @@
         "default": "./dist/data-table.cjs"
       }
     },
+    "./pagination": {
+      "import": {
+        "types": "./dist/pagination.d.mts",
+        "default": "./dist/pagination.mjs"
+      },
+      "require": {
+        "types": "./dist/pagination.d.cts",
+        "default": "./dist/pagination.cjs"
+      }
+    },
     "./adaptive-layout": {
       "import": {
         "types": "./dist/adaptive-layout.d.mts",

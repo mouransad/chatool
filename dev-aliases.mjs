@@ -136,6 +136,13 @@ export const sourceAliases = {
     "data-table",
     "index.tsx",
   ),
+  "@chatool/ui/pagination": pkg(
+    "ui",
+    "src",
+    "navigation",
+    "pagination",
+    "index.tsx",
+  ),
   "@chatool/ui/adaptive-layout": pkg(
     "ui",
     "src",

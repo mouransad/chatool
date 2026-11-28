@@ -67,6 +67,7 @@ its only client part is the press ripple, a separate island (see
 | `@chatool/ui/navigation-rail`   | `NavigationRail` (also `default`) + `NavigationRailItem`, `NavigationRailSection`, `NavigationRailFab`, `NavigationRailMenuButton`, `useNavigationRail`; `navigationRailVariants`, `navigationRailNavVariants`; types `NavigationRailProps`, `NavigationRailItemProps`, `NavigationRailSectionProps`, `NavigationRailFabProps`, `NavigationRailMenuButtonProps`, `NavigationRailArrangement`, `NavigationRailColor`, `NavigationRailIndicator`, `NavigationRailContextValue`, `NavigationItemBadge`, `NavigationResponsive`, `NavigationWindowClass`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `@chatool/ui/adaptive-layout`   | `AdaptiveLayout` (also `default`), `AdaptiveFeed`. Types `AdaptiveLayoutProps`, `AdaptiveFeedProps`, `AdaptiveLayoutPattern`, `AdaptiveLayoutClassNames`, and `AdaptivePane`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `@chatool/ui/data-table`        | `DataTable` (also `default`), `dataTableVariants`; types `DataTableProps`, `DataTableColumn`, `DataTableSelection`, `DataTableSort`, `DataTableSortValue`, `DataTableSortDirection`, `DataTablePage`, `DataTablePagination`, `DataTableRange`, `DataTableMessages`, and `DataTableClassNames`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `@chatool/ui/pagination`        | `Pagination` (also `default`), `paginationVariants`; types `PaginationProps`, `PaginationLinkProps`, `PaginationMessages`, and `PaginationClassNames`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 > The MD3 button family ships the **common Button**, the **Icon button**, the
 > **Button group**, **Split Button**, and the **FAB / extended FAB**.
@@ -1687,6 +1688,103 @@ item, and **morphs** between them.
 | `collapsedLabels` / `indicator`                     | `true` _(default)_ · `false` (icon-only) / `hug` _(default)_ · `fill`                      |
 | `color` / `divider` / `elevated`                    | `surface` _(default)_ · `surface-container` · `transparent` / edge divider / level 1       |
 | `layoutClassName` / `className`                     | the layout box / the `<nav>`                                                               |
+
+### Pagination (`@chatool/ui/pagination`)
+
+Use Pagination for search results, archives, and other collections split into
+pages. The connected style draws on Material 3 Expressive button groups. A
+primary-colored current page, tonal chevrons, and a spring-driven corner morph
+make the current location and available actions easy to distinguish. Google’s
+Material 3 catalog has no standalone numbered Pagination specification.
+[Material 3 components](https://m3.material.io/components)
+· [Expressive button groups](https://developer.android.com/develop/ui/compose/components/button-group)
+· [Material motion](https://m3.material.io/styles/motion)
+
+**URL navigation.** Derive the current page from the URL and preserve active
+filters and sort parameters when building each destination. Use an optional
+`renderLink` to integrate a router that renders a real anchor.
+
+```tsx
+import Pagination from "@chatool/ui/pagination";
+
+const hrefForPage = (page: number) => {
+  const params = new URLSearchParams({
+    query: "typography",
+    page: String(page),
+  });
+  return `/articles?${params}`;
+};
+
+<Pagination
+  aria-label="Article results"
+  page={7}
+  pageCount={24}
+  getPageHref={hrefForPage}
+/>;
+```
+
+**In-place navigation.** Use `onPageChange` to request a page inside a Client
+Component. Keep `page` in sync with the displayed results. For async requests,
+set `loading` while pending and update the page when the response is committed.
+For a cursor API, use `hasNextPage` and retain the cursors needed to navigate back.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import Pagination from "@chatool/ui/pagination";
+
+export function ArchivePager() {
+  const [page, setPage] = useState(1);
+  return (
+    <>
+      <p role="status">Showing archive page {page} of 24</p>
+      <Pagination
+        aria-label="Archive pages"
+        page={page}
+        pageCount={24}
+        onPageChange={setPage}
+      />
+    </>
+  );
+}
+```
+
+| Props                           | Behavior                                                                                                                                                                                                                                                          |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `page`, `pageCount`             | Controlled, one-based page and total page count. The displayed page is clamped to the available range. A zero count renders nothing.                                                                                                                              |
+| `hasNextPage`                   | Use instead of `pageCount` for an unknown total. Shows the current page and sequential controls.                                                                                                                                                                  |
+| `getPageHref`, `renderLink`     | Real anchor destinations. Return `undefined` for an unavailable destination. An optional router renderer forwards the supplied anchor props and children.                                                                                                         |
+| `onPageChange`                  | Use instead of `getPageHref`. Renders native buttons and requests a destination other than the current page.                                                                                                                                                      |
+| `layout`                        | `responsive` by default. Uses numbered navigation when its own container reaches 34rem and a compact page summary below that width. Set `numbered` to keep direct jumps at any width or `compact` for sequential navigation. Controls wrap when space is limited. |
+| `boundaryCount`, `siblingCount` | One boundary page at each end and one sibling on each side by default. Customize up to five each in numbered layouts. The component fills nearby slots at the ends and represents gaps of two or more pages with an ellipsis.                                     |
+| `variant`, `size`               | `connected` (default) or `standard`. `xs`, `s` (default), or `m` with 32, 40, or 56px visual heights. Interactive targets are at least 48 × 48 CSS px with default typography.                                                                                    |
+| `disabled`, `loading`           | Block navigation. Loading preserves the visual hierarchy and marks the landmark busy.                                                                                                                                                                             |
+| `showOnSinglePage`              | Show the page and unavailable controls when only one page exists.                                                                                                                                                                                                 |
+| `locale`, `messages`, `dir`     | Format digits with `locale` (default `en`), translate labels and summaries with `messages`, and mirror chevrons with inherited direction or `dir="rtl"`.                                                                                                          |
+| `className`, `classNames`       | Style the landmark, or target `list`, `control`, `indicator`, `ellipsis`, and `summary` separately. Native `nav` props are forwarded.                                                                                                                             |
+
+**Accessibility and rendering.** Pagination is a named navigation landmark with a
+list and `aria-current="page"`. Navigation uses normal Tab order and native Enter
+or Space behavior for the corresponding element. Ellipses are decorative. End
+controls keep their positions and become unavailable at the edge. The current
+page and focus indicator have forced-colors treatments, and interaction motion
+respects reduced-motion preferences. Give separate paginators distinct landmark
+labels when they control different collections.
+[WAI landmarks](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/)
+· [GOV.UK pagination](https://design-system.service.gov.uk/components/pagination/)
+· [USWDS pagination](https://designsystem.digital.gov/components/pagination/)
+
+In App Router, URL mode can render from a Server Component. Link navigation works
+before hydration, and the shared ripple hydrates separately. For in-place updates,
+announce the resulting range or page with a status message or manage focus when
+the content requires it. Reset the page when filters or page size change. Tailor
+the document title to the page for full navigation.
+
+**Customization.** Set `--md-comp-pagination-*` on the landmark or a parent.
+Available suffixes are `page-color`, `on-page-color`, `current-color`,
+`on-current-color`, `direction-color`, `on-direction-color`, `focus-color`,
+`current-radius`, `gap`, and `spatial-easing`.
 
 ### Adaptive layout (`@chatool/ui/adaptive-layout`)
 
@@ -4397,6 +4495,11 @@ icon label /></>}`, `NavigationRailSection label` for secondary destinations,
   `<li>`), and don't put a `z-index` / portal around a modal rail (it uses the
   top layer). Tokens `--md-comp-nav-bar-*` / `--md-comp-nav-rail-*` /
   `--md-comp-nav-*` (motion).
+- **`Pagination`** (`@chatool/ui/pagination`) uses one-based controlled pages.
+  Use `getPageHref` for real links from either server or client, or
+  `onPageChange` inside a client tree for in-place updates. Use `pageCount` for
+  numbered navigation or `hasNextPage` for unknown totals. Customize with
+  `--md-comp-pagination-*` tokens and localize labels via `messages`.
 - **`DataTable`** (`@chatool/ui/data-table`, client) uses native table markup.
   Define column renderers in a client module and use stable row IDs. Local
   sorting happens before pagination. Server pagination keeps supplied rows
