@@ -301,6 +301,16 @@
         "default": "./dist/data-table.cjs"
       }
     },
+    "./breadcrumbs": {
+      "import": {
+        "types": "./dist/breadcrumbs.d.mts",
+        "default": "./dist/breadcrumbs.mjs"
+      },
+      "require": {
+        "types": "./dist/breadcrumbs.d.cts",
+        "default": "./dist/breadcrumbs.cjs"
+      }
+    },
     "./pagination": {
       "import": {
         "types": "./dist/pagination.d.mts",

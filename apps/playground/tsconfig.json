@@ -88,6 +88,9 @@
       "@chatool/ui/data-table": [
         "../../packages/ui/src/tables/data-table/index.tsx"
       ],
+      "@chatool/ui/breadcrumbs": [
+        "../../packages/ui/src/navigation/breadcrumbs/index.tsx"
+      ],
       "@chatool/ui/pagination": [
         "../../packages/ui/src/navigation/pagination/index.tsx"
       ],

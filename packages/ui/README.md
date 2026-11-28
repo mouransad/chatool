@@ -67,6 +67,7 @@ its only client part is the press ripple, a separate island (see
 | `@chatool/ui/navigation-rail`   | `NavigationRail` (also `default`) + `NavigationRailItem`, `NavigationRailSection`, `NavigationRailFab`, `NavigationRailMenuButton`, `useNavigationRail`; `navigationRailVariants`, `navigationRailNavVariants`; types `NavigationRailProps`, `NavigationRailItemProps`, `NavigationRailSectionProps`, `NavigationRailFabProps`, `NavigationRailMenuButtonProps`, `NavigationRailArrangement`, `NavigationRailColor`, `NavigationRailIndicator`, `NavigationRailContextValue`, `NavigationItemBadge`, `NavigationResponsive`, `NavigationWindowClass`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `@chatool/ui/adaptive-layout`   | `AdaptiveLayout` (also `default`), `AdaptiveFeed`. Types `AdaptiveLayoutProps`, `AdaptiveFeedProps`, `AdaptiveLayoutPattern`, `AdaptiveLayoutClassNames`, and `AdaptivePane`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `@chatool/ui/data-table`        | `DataTable` (also `default`), `dataTableVariants`; types `DataTableProps`, `DataTableColumn`, `DataTableSelection`, `DataTableSort`, `DataTableSortValue`, `DataTableSortDirection`, `DataTablePage`, `DataTablePagination`, `DataTableRange`, `DataTableMessages`, and `DataTableClassNames`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `@chatool/ui/breadcrumbs`       | `Breadcrumbs` (also `default`), `breadcrumbsVariants`; types `BreadcrumbsProps`, `BreadcrumbItem`, `BreadcrumbLocation`, `BreadcrumbLinkProps`, and `BreadcrumbsClassNames`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `@chatool/ui/pagination`        | `Pagination` (also `default`), `paginationVariants`; types `PaginationProps`, `PaginationLinkProps`, `PaginationMessages`, and `PaginationClassNames`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 > The MD3 button family ships the **common Button**, the **Icon button**, the
@@ -1688,6 +1689,103 @@ item, and **morphs** between them.
 | `collapsedLabels` / `indicator`                     | `true` _(default)_ · `false` (icon-only) / `hug` _(default)_ · `fill`                      |
 | `color` / `divider` / `elevated`                    | `surface` _(default)_ · `surface-container` · `transparent` / edge divider / level 1       |
 | `layoutClassName` / `className`                     | the layout box / the `<nav>`                                                               |
+
+### Breadcrumbs (`@chatool/ui/breadcrumbs`)
+
+Use Breadcrumbs below the main navigation and above the page heading on pages
+with a meaningful hierarchy. Supply the canonical root-to-parent path from your
+route metadata or domain data. For dynamic segments, resolve human-readable
+names in the same locale as the page. Keep labels short and recognizable, and
+include ancestors with a destination. [NN/g breadcrumb usability research](https://www.nngroup.com/articles/breadcrumbs/)
+
+```tsx
+import Breadcrumbs from "@chatool/ui/breadcrumbs";
+
+<Breadcrumbs
+  items={[
+    { href: "/", label: "Workspace" },
+    { href: "/library", label: "Library" },
+    { href: "/library/color", label: "Color" },
+  ]}
+  current={{ label: "Spring palette" }}
+/>;
+```
+
+In Next.js App Router, the server page can build the path and render Next Link.
+The adapter also applies to links inside the overflow menu. With React Router,
+map `href` to `to` and forward the remaining props to `Link`. A custom link
+must forward its ref and received props to the underlying anchor for menu focus,
+keyboard activation, and native link features such as opening in a new tab.
+[Next.js Link](https://nextjs.org/docs/app/api-reference/components/link),
+[React Router Link](https://reactrouter.com/api/components/Link)
+
+```tsx
+import Link from "next/link";
+import Breadcrumbs from "@chatool/ui/breadcrumbs";
+
+<Breadcrumbs
+  items={[{ href: "/projects", label: "Projects" }]}
+  current={{ label: project.name }}
+  renderLink={(props) => <Link {...props} />}
+/>;
+```
+
+| Prop            | Behavior                                                                                                                                                                                |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`         | Ancestor links in order, each with `href`, `label`, optional decorative `icon`, and optional `id` for repeated URLs. Empty hides the landmark.                                          |
+| `current`       | Final page with `label` and optional decorative `icon`.                                                                                                                                 |
+| `variant`       | `tonal` (default) emphasizes the current page with secondary-container color. `standard` uses semibold text on the surrounding surface.                                                 |
+| `size`          | `s` (default) or `m`. Both keep a 48 CSS px target at the default root font size.                                                                                                       |
+| `collapse`      | `responsive` (default) condenses deep trails below **34rem of container width**. `always` condenses at every width. `never` keeps every ancestor inline.                                |
+| `maxItems`      | Number of visible slots when collapsed, including the overflow and current page. Defaults to and is clamped to at least four. Trails at or under the item limit keep all items visible. |
+| `separator`     | Decorative node between items. Defaults to a rounded Material chevron that mirrors in RTL. Use `null` to omit it.                                                                       |
+| `overflowLabel` | Accessible name for the overflow trigger. Defaults to `Show more breadcrumb levels`.                                                                                                    |
+| `renderLink`    | Optional `(props, item) => ReactElement` adapter for ancestor links.                                                                                                                    |
+| `classNames`    | Classes for `list`, `item`, `link`, `current`, `label`, `icon`, `separator`, `overflowTrigger`, `overflowContent`, and `overflowItem`.                                                  |
+
+The root also forwards native `nav` props, including `ref`, `className`,
+`aria-label`, `aria-labelledby`, `lang`, and `dir`. Translate the landmark
+name and `overflowLabel` alongside the labels. Use distinct landmark names if
+your page contains more than one different trail.
+
+**Accessibility and rendering.** A named `nav` contains an ordered list with
+native ancestor links, decorative separators hidden from assistive technology,
+and a final text item with `aria-current="page"`. The trail is a Server
+Component. Deep trails progressively enhance through a private client boundary
+for the overflow menu. With JavaScript unavailable, all links remain visible.
+When compact, the root, nearest ancestor, and current page stay visible. The
+overflow menu opens with Enter, Space, or Down Arrow. Arrow keys, Home, End,
+and typeahead move through ancestor destinations. Escape closes and returns to
+the trigger. Tab and Shift+Tab continue through the page. At very narrow widths
+or when labels are long, the trail can wrap to preserve the full labels and
+avoid horizontal scrolling. [WAI-ARIA Breadcrumb](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/),
+[WAI-ARIA Navigation Menu Button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/examples/menu-button-links/),
+[WCAG Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
+
+**Customization.** Set `--md-comp-breadcrumbs-link-color`,
+`--md-comp-breadcrumbs-focus-color`, `--md-comp-breadcrumbs-separator-color`,
+`--md-comp-breadcrumbs-current-color`, `--md-comp-breadcrumbs-current-text-color`,
+`--md-comp-breadcrumbs-shape`, `--md-comp-breadcrumbs-gap`,
+`--md-comp-breadcrumbs-pill-height`, and `--md-comp-breadcrumbs-target-size` on
+the root or an ancestor. The target-size token can increase the hit area. The
+portalled popup uses the shared `--md-comp-menu-*` tokens and inherits
+direction and language from its trigger. Apply `classNames.overflowContent` or
+set menu tokens on a shared ancestor of the trail and its portal.
+
+**Design rationale.** Google’s Material 3 catalog has no standalone Breadcrumbs
+specification. Chatool uses Material's utilitarian label and title roles,
+tonal emphasis, full corners, and color state layers for feedback. The
+Expressive Menu uses spring motion to reveal the hidden destinations. The
+34rem breakpoint and visible-item budget are Chatool defaults. The middle
+overflow follows the hierarchy treatment used by Carbon and Spectrum. The
+links remain legible when the containing layout or translation demands more
+space. [Material 3 catalog](https://m3.material.io/components),
+[Google's Expressive UX research](https://design.google/library/expressive-material-design-google-research),
+[Material color roles](https://m3.material.io/styles/color/the-color-system),
+[Material motion](https://m3.material.io/styles/motion),
+[Material touch targets](https://support.google.com/accessibility/android/answer/7101858?hl=en),
+[Carbon Breadcrumb](https://www.carbondesignsystem.com/building-blocks/core/components/breadcrumb/guidelines),
+[Spectrum Breadcrumbs](https://spectrum.adobe.com/web/rsp/components/breadcrumbs)
 
 ### Pagination (`@chatool/ui/pagination`)
 
@@ -4495,6 +4593,11 @@ icon label /></>}`, `NavigationRailSection label` for secondary destinations,
   `<li>`), and don't put a `z-index` / portal around a modal rail (it uses the
   top layer). Tokens `--md-comp-nav-bar-*` / `--md-comp-nav-rail-*` /
   `--md-comp-nav-*` (motion).
+- **`Breadcrumbs`** (`@chatool/ui/breadcrumbs`, Server Component) takes linked
+  `items` in root-to-parent order and a separate `current` location. Pass a
+  `renderLink` adapter for router links, localize the landmark and overflow
+  label, and use `--md-comp-breadcrumbs-*` tokens for customization. Deep trails
+  collapse by container width after hydration. The app supplies the hierarchy.
 - **`Pagination`** (`@chatool/ui/pagination`) uses one-based controlled pages.
   Use `getPageHref` for real links from either server or client, or
   `onPageChange` inside a client tree for in-place updates. Use `pageCount` for

@@ -123,6 +123,12 @@ export default defineChatoolConfig({
     "navigation-rail": "src/navigation/navigation-rail/index.tsx",
     // Interactive native table with sorting, selection and pagination.
     "data-table": "src/tables/data-table/index.tsx",
+    // Server-rendered breadcrumb trail with a private interactive menu trigger.
+    breadcrumbs: "src/navigation/breadcrumbs/index.tsx",
+    "breadcrumb-overflow": "src/navigation/breadcrumbs/breadcrumb-overflow.tsx",
+    // Keep the client's hook in its own entry so the server imports the client
+    // boundary directly instead of a shared chunk with a stripped directive.
+    "breadcrumb-overflow-logic": "src/navigation/breadcrumbs/use-logic.ts",
     pagination: "src/navigation/pagination/index.tsx",
     // Material adaptive pane scaffold and feed grid. Both are server-safe.
     "adaptive-layout": "src/layouts/adaptive-layout/index.tsx",

@@ -32,6 +32,7 @@ import {
   NavigationRailDemo,
 } from "./components/navigation-demo";
 import NavigationBar, { NavigationBarItem } from "@chatool/ui/navigation-bar";
+import Breadcrumbs from "@chatool/ui/breadcrumbs";
 import Pagination from "@chatool/ui/pagination";
 import NavigationRail, {
   NavigationRailItem,
@@ -435,6 +436,49 @@ export default async function Home({
         hint="Sort purchase orders, select rows across pages, or filter by vendor."
       >
         <DataTableDemo />
+      </Section>
+
+      <Section
+        title="Breadcrumbs"
+        hint="See the current page in context and jump directly to an ancestor. The middle levels move into a menu in narrow containers."
+      >
+        <div id="breadcrumb-examples" className="gap-3 grid w-full">
+          <Breadcrumbs
+            aria-label="Component catalog path"
+            items={[
+              { label: "Chatool", href: "/", icon: <HomeOutlined /> },
+              { label: "Components", href: "/#breadcrumb-examples" },
+              { label: "Navigation", href: "/#navigation-examples" },
+            ]}
+            current={{ label: "Breadcrumbs" }}
+            renderLink={(props) => <Link {...props} />}
+          />
+          <div className="max-w-96 w-full">
+            <Breadcrumbs
+              aria-label="Archive path"
+              items={[
+                { label: "Chatool", href: "/", icon: <HomeOutlined /> },
+                { label: "Components", href: "/#breadcrumb-examples" },
+                { label: "Navigation", href: "/#navigation-examples" },
+                { label: "Archive", href: "/#paginated-archive" },
+              ]}
+              current={{ label: `Page ${archivePageNumber}` }}
+              renderLink={(props) => <Link {...props} />}
+            />
+          </div>
+          <Breadcrumbs
+            aria-label="مسیر کامپوننت‌ها"
+            dir="rtl"
+            lang="fa"
+            variant="standard"
+            size="m"
+            items={[
+              { label: "خانه", href: "/", icon: <HomeOutlined /> },
+              { label: "کامپوننت‌ها", href: "/#breadcrumb-examples" },
+            ]}
+            current={{ label: "مسیریابی" }}
+          />
+        </div>
       </Section>
 
       <Section
@@ -1739,7 +1783,10 @@ export default async function Home({
         title="Navigation bar & rail — MD3 Expressive"
         hint="Server-rendered links (aria-current) below; the demos toggle selection, expand the rail (FAB → extended FAB, section reveal) and open it modally over a scrim."
       >
-        <div className="w-full overflow-hidden rounded-xl border border-outline-variant">
+        <div
+          id="navigation-examples"
+          className="w-full overflow-hidden rounded-xl border border-outline-variant"
+        >
           <NavigationBar aria-label="Server bar" itemLayout="vertical">
             <NavigationBarItem
               href="#home"

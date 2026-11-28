@@ -41,6 +41,13 @@ Human docs: [docs/packages/ui.md](../../docs/packages/ui.md).
   is reachable only through its own subpath so the IDE auto-imports the subpath
   (e.g. `import Button from "@chatool/ui/button"`) instead of a root
   `@chatool/ui` barrel. Don't re-add `src/index.ts` or a `.` export.
+- **Breadcrumbs** (`./breadcrumbs`, `src/navigation/breadcrumbs/`) is a Server
+  Component with a named `nav`, ordered ancestor links and a final non-link
+  `aria-current="page"` item. Keep the full trail available before hydration.
+  The private `breadcrumb-overflow` client entry composes the Expressive Menu.
+  Container queries collapse middle levels, preserving the root, immediate
+  parent and current page. Keep labels intact on reflow and route adapters
+  compatible with native anchors. Use `--md-comp-breadcrumbs-*` for styling.
 - **Pagination** (`./pagination`, `src/navigation/pagination/`) is a Server
   Component for URL destinations and a shared component for controlled
   `onPageChange` navigation inside a client tree. Keep its native links or
