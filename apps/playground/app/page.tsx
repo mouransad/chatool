@@ -20,6 +20,7 @@ import { RadioControlled } from "./components/radio-demo";
 import { SwitchControlled } from "./components/switch-demo";
 import { SliderControlled } from "./components/slider-demo";
 import { CardToggleGroup } from "./components/card-demo";
+import { ImageListDemo } from "./components/image-list-demo";
 import { TooltipControlled } from "./components/tooltip-demo";
 import { RichTooltipStateDemo } from "./components/rich-tooltip-demo";
 import { FabCollapseOnScroll, FabShowHide } from "./components/fab-demo";
@@ -1080,6 +1081,13 @@ export default async function Home({
         hint="checked + onCheckedChange (with custom icons) in a client island."
       >
         <SwitchControlled />
+      </Section>
+
+      <Section
+        title="Image List"
+        hint="Four ways to browse the same collection, from an even grid to uncropped masonry."
+      >
+        <ImageListDemo />
       </Section>
 
       {/* MD3 card — the three variants (server-rendered containers) */}

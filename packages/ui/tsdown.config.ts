@@ -47,6 +47,7 @@ export default defineChatoolConfig({
     // parts (media, header, headline, actions, primary action, …) on the same
     // subpath; its only client piece is the shared `ripple` island.
     card: "src/cards/card/index.tsx",
+    "image-list": "src/lists/image-list/index.tsx",
     // The overlay family (`src/overlays/`). `./tooltip` is a client component
     // (it holds the open state): the directive sits on its view + entry
     // barrel. `TooltipProvider` and `TooltipAction` ship on the same subpath.

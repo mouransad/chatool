@@ -158,6 +158,13 @@ export const sourceAliases = {
     "adaptive-layout",
     "index.tsx",
   ),
+  "@chatool/ui/image-list": pkg(
+    "ui",
+    "src",
+    "lists",
+    "image-list",
+    "index.tsx",
+  ),
   // add one line per new @chatool/ui component subpath
 };
 

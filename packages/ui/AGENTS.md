@@ -475,6 +475,14 @@ Human docs: [docs/packages/ui.md](../../docs/packages/ui.md).
   hosts respond to their pane. Never move focus to a snackbar on show, never add
   `aria-live` to the surface (the announcer does it), never render two hosts on
   one queue.
+- **Image List** (`./image-list`, `src/lists/image-list/`) ships
+  `ImageList` and `ImageListItem` as Server Components. Preserve the native
+  list and item markup and use the named container for responsive CSS.
+  Standard and woven use ordered CSS Grid, quilted uses sparse grid placement
+  with spans, and CSS Columns gives masonry its column-by-column order.
+  Keep intrinsic image sizing in masonry and independent action controls
+  outside the slotted image link or button. Theme with
+  `--md-comp-image-list-*` overrides.
 - **Tree View** (`./tree-view`, `src/lists/tree-view/`) is a client component
   with nested `treeitem` and `group` semantics. Keep roving focus, expansion,
   and selection independent. Render expanded descendants only and restore

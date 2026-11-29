@@ -60,6 +60,7 @@ its only client part is the press ripple, a separate island (see
 | `@chatool/ui/tabs`              | `Tabs` (also `default`) + `TabList`, `Tab`, `TabPanels`, `TabPanel`; `tabsVariants`, `tabListVariants`, `tabScrollerVariants`, `tabScrollButtonVariants`, `tabVariants`, `tabContentVariants`, `tabIconVariants`, `tabLabelVariants`, `tabIndicatorVariants`, `tabPanelsVariants`, `tabPanelVariants`; types `TabsProps`, `TabListProps`, `TabProps`, `TabPanelsProps`, `TabPanelProps`, `TabBadge`, `TabsVariant`, `TabsLayout`, `TabsAlignment`, `TabsIconPosition`, `TabsIndicatorMotion`, `TabsActivationMode`, `TabsChangeReason`, `TabsChangeDetails`, `TabPanelsTransition`, `TabListClassNames`, `TabClassNames`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `@chatool/ui/snackbar`          | `Snackbar` (also `default`) + `SnackbarHost`, `SnackbarAction`, `SnackbarDismissAction`; `snackbar()` (global imperative API: `.update`, `.dismiss`, `.clear`, `.promise`, `.queue`), `createSnackbarQueue`, `useSnackbar`; `snackbarVariants`, `snackbarHostVariants`; types `SnackbarProps`, `SnackbarHostProps`, `SnackbarActionProps`, `SnackbarDismissActionProps`, `SnackbarOptions`, `SnackbarData`, `SnackbarHandle`, `SnackbarQueue`, `SnackbarQueueState`, `SnackbarFunction`, `SnackbarDuration`, `SnackbarCloseReason`, `SnackbarStrategy`, `SnackbarSwipeDirection`, `SnackbarPoliteness`, `SnackbarAnchor`, `SnackbarPromiseMessages`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `@chatool/ui/list`              | `List` (also `default`) + `ListItem`, `ListItemExpandable`, `ListItemIcon`, `ListItemAvatar`, `ListItemImage`, `ListItemVideo`, `ListItemDragHandle`, `ListDivider`; `listVariants`, `listItemVariants`, `listItemIconVariants`, `listItemAvatarVariants`, `listItemImageVariants`, `listItemVideoVariants`, `listItemDragHandleVariants`; types `ListProps`, `ListItemProps`, `ListItemContentProps`, `ListItemClassNames`, `ListItemExpandableProps`, `ListItemIconProps`, `ListItemAvatarProps`, `ListItemImageProps`, `ListItemVideoProps`, `ListItemDragHandleProps`, `ListDividerProps`, `ListVariant`, `ListDensity`, `ListSelectionMode`, `ListNavigation`, `ListItemControlPosition`, `ListItemAlign`, `ListReorderEvent`, `ListReorderAnnouncements`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `@chatool/ui/image-list`        | `ImageList` (also `default`) + `ImageListItem`, `imageListVariants`, `imageListItemVariants`; types `ImageListProps`, `ImageListItemProps`, `ImageListColumns`, `ImageListCaptionPlacement`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `@chatool/ui/tree-view`         | `TreeView` (also `default`), `treeViewVariants` and types `TreeViewProps`, `TreeViewItem`, `TreeViewClassNames`, `TreeViewRenderState`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `@chatool/ui/menu`              | `Menu` (also `default`) + `ContextMenu`, `MenuTrigger`, `ContextMenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuRadioGroup`, `MenuRadioItem`, `MenuGroup`, `MenuLabel`, `MenuDivider`, `MenuSub`, `MenuSubTrigger`, `MenuSubContent`; `menuContentVariants`, `menuGroupVariants`, `menuItemVariants`, `menuLabelVariants`, `menuDividerVariants`; types `MenuProps`, `ContextMenuProps`, `MenuTriggerProps`, `ContextMenuTriggerProps`, `MenuContentProps`, `MenuItemProps`, `MenuItemSlots`, `MenuCheckboxItemProps`, `MenuCheckedState`, `MenuRadioGroupProps`, `MenuRadioItemProps`, `MenuGroupProps`, `MenuLabelProps`, `MenuDividerProps`, `MenuSubProps`, `MenuSubTriggerProps`, `MenuSubContentProps`, `MenuVariant`, `MenuLayout`, `MenuDensity`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `@chatool/ui/dialog`            | `Dialog` (also `default`) + `DialogTrigger`, `DialogContent`, `DialogIcon`, `DialogHeadline`, `DialogHeader`, `DialogBody`, `DialogSupportingText`, `DialogActions`, `DialogAction`, `DialogClose`, `DialogCloseButton`, `DialogForm`, `DialogHost`; `dialog` (imperative `confirm` / `alert` / `show` / `close` / `closeAll`), `createDialogStore`, `useDialog`; `dialogLayerVariants`, `dialogScrimVariants`, `dialogSurfaceVariants`, `dialogContainerVariants`, `dialogIconVariants`, `dialogHeadlineVariants`, `dialogHeaderVariants`, `dialogBodyVariants`, `dialogBodyWrapperVariants`, `dialogDividerVariants`, `dialogSupportingTextVariants`, `dialogActionsVariants`, `dialogCloseButtonVariants`; types `DialogProps`, `DialogTriggerProps`, `DialogContentProps`, `DialogIconProps`, `DialogHeadlineProps`, `DialogHeaderProps`, `DialogBodyProps`, `DialogSupportingTextProps`, `DialogActionsProps`, `DialogActionProps`, `DialogCloseProps`, `DialogCloseButtonProps`, `DialogFormProps`, `DialogHostProps`, `DialogApi`, `DialogChangeReason`, `DialogChangeDetails`, `DialogInitialFocus`, `DialogReturnFocus`, `DialogVariant`, `DialogLayout`, `DialogPosition`, `DialogDensity`, `DialogOptions`, `DialogActionOptions`, `DialogConfirmOptions`, `DialogAlertOptions`, `DialogHandle`, `DialogEntry`, `DialogStore` |
@@ -1084,6 +1085,134 @@ The spec, as implemented:
 `actionOnNewLine` (`"auto"` · `true` · `false`), `maxLines` (line clamp with an
 ellipsis). `SnackbarAction` is `Button` (text, `s`) with the snackbar colors;
 `SnackbarDismissAction` takes `label`, `tooltip` and icon-button props.
+
+### Image List (`@chatool/ui/image-list`)
+
+Use an Image List when the images are how people identify and compare items.
+Google's [Image List guidance](https://m2.material.io/guidelines/components/grid-lists.html)
+defines four layouts. Chatool styles them with
+[Material 3 Expressive](https://design.google/library/expressive-material-design-google-research)
+shape, tonal color, typography, and interaction states. The Expressive
+treatment is Chatool's adaptation of the Material 2 layouts.
+
+| Layout     | Use it for                                            | Geometry                                                                                 |
+| ---------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `standard` | Items of equal importance, such as product thumbnails | Uniform tiles, square by default, in row-major order                                     |
+| `quilted`  | Editorial galleries with a few featured images        | Explicit row and column spans on square tracks. Captions overlay by default              |
+| `woven`    | Browsing peer items with a more rhythmic layout       | Alternates square and 5:7 crops, centering the tiles within their row                    |
+| `masonry`  | Images whose original framing matters                 | Native image proportions in balanced CSS columns, read from top to bottom in each column |
+
+**`ImageList`** accepts native `ul` props, including `ref` and `aria-labelledby`.
+
+| Prop                 | Default and behavior                                                                                                  |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `variant`            | `standard`, `quilted`, `woven`, or `masonry`                                                                          |
+| `columns`            | One integer for a fixed count, or a partial object with `base`, `compact`, `medium`, and `expanded`                   |
+| `gap`                | `8px`. Pass a number in pixels or a nonnegative CSS length                                                            |
+| `aspectRatio`        | `1 / 1` for standard and the square slot in woven, and intrinsic for masonry. Pass a ratio to frame an entire gallery |
+| `shape`              | `large` (16dp). Also `square`, `small`, `medium`, and `extra-large`                                                   |
+| `captionPlacement`   | `below` by default and `overlay` for quilted. Overlay uses protected white text over the Material scrim               |
+| `containerClassName` | Sizes, spaces, or positions the outer query container. `className` styles the inner list                              |
+
+Column defaults are 1 under 18rem, 2 from 18rem, 3 from 32rem, and 4 from
+48rem, measured against the gallery's available width. Counts are constrained
+to 1–12. In quilted layouts, a column span is capped at the available count
+and both spans become 1 in a single column. Place wide tiles where they will
+fit in the expected column counts. Sparse grid placement preserves reading
+order even when it leaves an open cell. For predictable sequential navigation,
+choose standard, quilted, or woven. A masonry gallery moves top to bottom
+through each lane, which works best for independent images.
+
+**`ImageListItem`** accepts native `li` props. Pass an `img`, `picture`, or
+framework image as its children.
+
+| Prop                                  | Behavior                                                                                             |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `caption` / `actions`                 | Optional text and independent controls. Use short captions over images and put longer captions below |
+| `captionPlacement`                    | Overrides the gallery default for one item                                                           |
+| `columnSpan` / `rowSpan`              | Track counts for a quilted tile, each defaulting to 1 and capped at 12                               |
+| `aspectRatio`                         | Per-item frame ratio in standard, woven, or masonry                                                  |
+| `mediaAsChild`                        | Applies the frame to one child, such as a router link or a native button                             |
+| `mediaClassName` / `captionClassName` | Style the frame and caption bar independently                                                        |
+
+```tsx
+import ImageList, { ImageListItem } from "@chatool/ui/image-list";
+
+<ImageList
+  aria-label="Travel photographs"
+  variant="quilted"
+  columns={{ compact: 2, medium: 4 }}
+  shape="extra-large"
+>
+  <ImageListItem
+    mediaAsChild
+    columnSpan={2}
+    rowSpan={2}
+    caption="Sandstone at dawn"
+  >
+    <a href="/travel/sandstone" aria-label="Explore Sandstone at dawn">
+      <img
+        src="/photos/sandstone-960.webp"
+        srcSet="/photos/sandstone-480.webp 480w, /photos/sandstone-960.webp 960w"
+        sizes="(min-width: 48rem) 50vw, 100vw"
+        width={960}
+        height={960}
+        alt=""
+        decoding="async"
+      />
+    </a>
+  </ImageListItem>
+  <ImageListItem caption="Cedar trail">
+    <img
+      src="/photos/cedar-trail.webp"
+      width={640}
+      height={800}
+      alt="A narrow path through fog and moss-covered cedar roots"
+      loading="lazy"
+      decoding="async"
+    />
+  </ImageListItem>
+</ImageList>;
+```
+
+#### Customization
+
+Set these CSS variables on the gallery or a surrounding theme. Use
+`mediaClassName` and `captionClassName` to style an individual tile.
+
+- Set geometry with `--md-comp-image-list-gap`, `--md-comp-image-list-shape`,
+  `--md-comp-image-list-aspect-ratio`, `--md-comp-image-list-woven-aspect-ratio`,
+  and `--md-comp-image-list-quilt-row-size`.
+- Set the media surface and fitting with `--md-comp-image-list-media-color` and
+  `--md-comp-image-list-object-fit`. Use `object-position` on the image to
+  keep its subject in frame.
+- Set caption colors with `--md-comp-image-list-caption-container-color`,
+  `--md-comp-image-list-caption-color`, `--md-comp-image-list-overlay-color`,
+  and `--md-comp-image-list-on-overlay-color`. Check contrast across bright and
+  dark photos when overriding the overlay colors.
+- Set the focus outline with `--md-comp-image-list-focus-color` and
+  `--md-comp-image-list-focus-width`.
+
+#### Accessibility and rendering
+
+- Supply a concise alternative for informative images. For a linked
+  thumbnail, give the link a name that describes the destination. Use
+  `alt=""` when the linked image is redundant or decorative. Give every
+  icon-only action its own name. See the
+  [W3C image alternatives decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/).
+- Tab follows the native controls in source order. Place secondary controls
+  in `actions` so they remain siblings of the media link or button. The
+  gallery clips the image and retains a visible focus outline around the
+  control. Motion-sensitive users get immediate states and forced-color
+  users get system-colored captions and focus outlines.
+- Both components are Server Components. Layout, hover, and focus work
+  before hydration. Inside a client tree, the app can supply an image
+  button, checkbox, or other control with app-owned state.
+- Supply intrinsic dimensions and appropriate `srcSet`/`sizes` or use your
+  framework's image component. Reserve lazy loading for offscreen media and
+  let the app prioritize its LCP image. In masonry, use an intrinsically
+  sized image or set a per-item ratio for positioned media such as Next.js
+  `Image` with `fill`. See [responsive image guidance](https://web.dev/learn/design/responsive-images).
 
 ### Tree View (`@chatool/ui/tree-view`)
 
@@ -4321,6 +4450,14 @@ breakpoints and morphs are CSS (no hydration flash); before hydration a
 collapsed rail is complete and an expanded one uses the 220dp minimum width.
 
 ## For AI agents
+
+- **`ImageList` / `ImageListItem`** (`@chatool/ui/image-list`, Server Components)
+  compose native image galleries. The variants are `standard`, `quilted`,
+  `woven`, and `masonry`. A responsive `columns` object uses gallery width,
+  and quilted spans stay in row-major order. Masonry follows column order and
+  preserves image ratios. Pass images as children, use `mediaAsChild` for a named
+  link or button, and keep secondary controls in `actions`. Style with
+  `--md-comp-image-list-*` tokens.
 
 - **Import the subpath** `@chatool/ui/button`. There is **no `@chatool/ui` root
   barrel**. `Button` is both the **default** and a named export.
