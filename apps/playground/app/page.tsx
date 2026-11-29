@@ -96,6 +96,9 @@ import LinearProgress from "@chatool/ui/linear-progress";
 import CircularProgress from "@chatool/ui/circular-progress";
 import Divider from "@chatool/ui/divider";
 import Badge from "@chatool/ui/badge";
+import Avatar from "@chatool/ui/avatar";
+import AvatarGroup from "@chatool/ui/avatar-group";
+import avatarPortrait from "../../demo-assets/avatar-portrait.webp";
 import List, {
   ListDivider,
   ListItem,
@@ -736,6 +739,97 @@ export default async function Home({
           <Divider orientation="vertical" inset="middle" />
           <span className="text-body-medium">Delete</span>
         </div>
+      </Section>
+
+      <Section
+        title="Avatar"
+        hint="A 40dp identity by default, with optional Expressive shapes, photo fallbacks, and presence."
+      >
+        {(["xs", "s", "m", "l", "xl"] as const).map((size) => (
+          <Avatar
+            key={size}
+            size={size}
+            name="Mina Farzan"
+            src={avatarPortrait.src}
+          />
+        ))}
+        <Avatar
+          size="l"
+          shape="cookie"
+          name="Mina Farzan"
+          src={avatarPortrait.src}
+          presence={{ state: "online" }}
+        />
+        <Avatar
+          size="l"
+          shape="sunny"
+          color="tertiary"
+          name="Renée Okafor"
+          presence={{ state: "away" }}
+        />
+        <Avatar
+          size="l"
+          shape="square"
+          color="secondary"
+          name="Alex Kim"
+          src="data:image/webp;base64,AA=="
+          presence={{ state: "busy" }}
+        />
+        <Avatar
+          name="Guest"
+          initials=""
+          color="neutral"
+          presence={{ state: "offline" }}
+        />
+      </Section>
+
+      <Section
+        title="Avatar Group"
+        hint="An overlapping member summary and a wrapping row of independently focusable profiles."
+      >
+        <AvatarGroup
+          aria-label="Collaborators"
+          maxVisible={3}
+          total={5}
+          overflowHref="#avatar-member-directory"
+          className="[--md-comp-avatar-group-separator-color:var(--md-sys-color-surface-container)]"
+        >
+          <Avatar name="Mina Farzan" src={avatarPortrait.src} />
+          <Avatar name="Alex Kim" color="secondary" />
+          <Avatar name="Renée Okafor" color="tertiary" />
+        </AvatarGroup>
+        <AvatarGroup
+          id="avatar-member-directory"
+          layout="row"
+          size="s"
+          maxVisible={Infinity}
+          aria-label="Member directory"
+        >
+          <Avatar asChild name="Mina Farzan" src={avatarPortrait.src}>
+            <Link href="#avatar-member-directory" />
+          </Avatar>
+          <Avatar asChild name="Alex Kim" color="secondary">
+            <Link href="#avatar-member-directory" />
+          </Avatar>
+          <Avatar asChild name="Renée Okafor" color="tertiary">
+            <Link href="#avatar-member-directory" />
+          </Avatar>
+          <Avatar name="Jon Bell" color="neutral" />
+          <Avatar name="Leila Amiri" />
+        </AvatarGroup>
+        <AvatarGroup
+          dir="rtl"
+          lang="fa"
+          locale="fa"
+          size="s"
+          total={5}
+          aria-label="همکاران"
+          overflowLabel="۳ نفر دیگر"
+          className="[--md-comp-avatar-group-separator-color:var(--md-sys-color-surface-container)]"
+        >
+          <Avatar name="مینا فرزان" src={avatarPortrait.src} />
+          <Avatar name="آرش کاویانی" color="secondary" />
+        </AvatarGroup>
       </Section>
 
       {/* Badge — the two MD3 variants, server-rendered */}

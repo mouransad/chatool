@@ -24,6 +24,10 @@ export default defineChatoolConfig({
     "circular-progress": "src/loading/circular-progress/index.tsx",
     // The divider family (`src/dividers/`). Pure Server Component (`./divider`).
     divider: "src/dividers/divider/index.tsx",
+    // Server-rendered avatars and groups, with a private image lifecycle island.
+    avatar: "src/avatars/avatar/index.tsx",
+    "avatar-group": "src/avatars/avatar-group/index.tsx",
+    "avatar-photo": "src/avatars/avatar/avatar-photo.tsx",
     // The badge family (`src/badges/`). Pure Server Component (`./badge`); its
     // motion is CSS-only (`@starting-style` + spring `linear()` easings).
     badge: "src/badges/badge/index.tsx",

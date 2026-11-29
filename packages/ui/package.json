@@ -100,6 +100,26 @@
         "default": "./dist/divider.cjs"
       }
     },
+    "./avatar": {
+      "import": {
+        "types": "./dist/avatar.d.mts",
+        "default": "./dist/avatar.mjs"
+      },
+      "require": {
+        "types": "./dist/avatar.d.cts",
+        "default": "./dist/avatar.cjs"
+      }
+    },
+    "./avatar-group": {
+      "import": {
+        "types": "./dist/avatar-group.d.mts",
+        "default": "./dist/avatar-group.mjs"
+      },
+      "require": {
+        "types": "./dist/avatar-group.d.cts",
+        "default": "./dist/avatar-group.cjs"
+      }
+    },
     "./badge": {
       "import": {
         "types": "./dist/badge.d.mts",

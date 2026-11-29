@@ -46,6 +46,10 @@
       "@chatool/ui/divider": [
         "../../packages/ui/src/dividers/divider/index.tsx"
       ],
+      "@chatool/ui/avatar": ["../../packages/ui/src/avatars/avatar/index.tsx"],
+      "@chatool/ui/avatar-group": [
+        "../../packages/ui/src/avatars/avatar-group/index.tsx"
+      ],
       "@chatool/ui/badge": ["../../packages/ui/src/badges/badge/index.tsx"],
       "@chatool/ui/checkbox": [
         "../../packages/ui/src/selection/checkbox/index.tsx"

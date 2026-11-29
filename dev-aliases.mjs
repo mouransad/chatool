@@ -67,6 +67,14 @@ export const sourceAliases = {
     "index.tsx",
   ),
   "@chatool/ui/divider": pkg("ui", "src", "dividers", "divider", "index.tsx"),
+  "@chatool/ui/avatar": pkg("ui", "src", "avatars", "avatar", "index.tsx"),
+  "@chatool/ui/avatar-group": pkg(
+    "ui",
+    "src",
+    "avatars",
+    "avatar-group",
+    "index.tsx",
+  ),
   "@chatool/ui/badge": pkg("ui", "src", "badges", "badge", "index.tsx"),
   "@chatool/ui/checkbox": pkg(
     "ui",

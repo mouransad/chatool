@@ -68,6 +68,15 @@ Human docs: [docs/packages/ui.md](../../docs/packages/ui.md).
   with stable keys. The app owns destinations, selection and history. Use
   `--md-comp-adaptive-layout-*` for geometry and Material surface roles for
   optional tonal containment. No viewport listeners or client directive.
+- **Avatar family lives in `src/avatars/`.** Published subpaths `./avatar` and
+  `./avatar-group` are directive-free. The default Avatar uses Material Web's
+  40dp circular list-avatar baseline. Optional cookie and sunny outlines
+  come from Compose's normalized MaterialShapes. Keep the fallback and identity
+  name available in server HTML. The private `avatar-photo` entry owns the
+  native image load/error lifecycle. Avatar Group is a native list, inherits
+  size and shape through CSS, and derives overflow from the visible limit and
+  known total. Keep the stack passive and use the wrapping row for independent
+  link/button targets. The app owns any overflow disclosure UI.
 - **Icons live in [`@chatool/icons`](../icons/AGENTS.md)**, not here. Don't add
   an `src/icons/` back to this package.
 - All components import `cn` from `@chatool/utils` (a `dependency`,

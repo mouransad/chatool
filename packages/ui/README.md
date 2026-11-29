@@ -45,6 +45,8 @@ its only client part is the press ripple, a separate island (see
 | `@chatool/ui/linear-progress`   | `LinearProgress` (also `default`), `linearProgressVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `@chatool/ui/circular-progress` | `CircularProgress` (also `default`), `circularProgressVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `@chatool/ui/divider`           | `Divider` (also `default`), `dividerVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `@chatool/ui/avatar`            | `Avatar` (also `default`), `avatarVariants`; types `AvatarProps`, `AvatarImageProps`, `AvatarSize`, `AvatarShape`, `AvatarColor`, `AvatarPresence`, and `AvatarPresenceState`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `@chatool/ui/avatar-group`      | `AvatarGroup` (also `default`), `avatarGroupVariants`; types `AvatarGroupProps` and `AvatarGroupOverflowRenderProps`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `@chatool/ui/badge`             | `Badge` (also `default`), `badgeVariants`, `badgeAnchorVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `@chatool/ui/checkbox`          | `Checkbox` (also `default`), `checkboxVariants`, `checkboxFieldVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `@chatool/ui/radio`             | `Radio` (also `default`), `radioVariants`, `radioFieldVariants`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -2347,6 +2349,134 @@ a client wrapper and pass the wrapper serializable data from the server.
 | `selection-color`, `selection-text-color`                                       | Contextual toolbar colors.                                                       |
 | `selected-row-color`, `selected-row-text-color`, `divider-color`, `focus-color` | Selected row, separators and focus indicator.                                    |
 
+### Avatar and Avatar Group
+
+`Avatar` represents a person, team, or other identity. The default is a 40dp
+circle with Material's primary-container color pair and title-medium type,
+following the [Material Web list avatar tokens](https://github.com/material-components/material-web/blob/main/docs/components/list.md#avatar-list-item).
+Photos use a centered cover crop. The optional `cookie` and `sunny` contours use
+the normalized curves of Compose's `Cookie4Sided` and `Sunny` shapes. The
+Expressive shapes, scale and tonal choices let you give a prominent identity
+more visual weight while keeping dense lists quiet.
+[Google's Expressive research](https://design.google/library/expressive-material-design-google-research)
+· [Compose MaterialShapes](https://developer.android.com/reference/kotlin/androidx/compose/material3/MaterialShapes)
+
+Google's public Material references provide the list avatar baseline and shape
+library. Standalone sizes beyond 40dp, presence symbols, and Avatar Group's
+layout and overflow are Chatool design choices. The compact group follows the
+leading-first visual hierarchy and exact overflow count used in identity
+summaries. Use the wrapping row for individual profile destinations.
+[Fluent 2 Avatar Group](https://fluent2.microsoft.design/components/web/react/core/avatargroup/usage/)
+· [Atlassian Avatar Group](https://atlassian.design/components/avatar-group/code)
+
+```tsx
+import Avatar from "@chatool/ui/avatar";
+import AvatarGroup from "@chatool/ui/avatar-group";
+
+<Avatar
+  name="Mina Farzan"
+  src="/members/mina.webp"
+  shape="cookie"
+  size="l"
+  presence={{ state: "online", label: "Available to chat" }}
+/>;
+
+<AvatarGroup
+  aria-label="Project collaborators"
+  size="s"
+  maxVisible={3}
+  total={7}
+  overflowHref="/projects/design/members"
+>
+  <Avatar name="Mina Farzan" src="/members/mina.webp" />
+  <Avatar name="Renée Okafor" color="secondary" />
+  <Avatar name="Alex Kim" color="tertiary" />
+</AvatarGroup>;
+
+<Avatar asChild name="Mina Farzan" size="xs">
+  <a href="/members/mina" aria-label="Open Mina Farzan’s profile" />
+</Avatar>;
+```
+
+#### Avatar props
+
+| Prop                                    | Behavior                                                                                                                                                                                                                   |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`, `aria-label`, `aria-labelledby` | Name the identity once. `name` also supplies the first and last word's initials.                                                                                                                                           |
+| `src`, `imgProps`                       | Native responsive image options such as `srcSet`, `sizes`, `loading`, `fetchPriority`, `onError`, and crop positioning through `style.objectPosition`. Give above-the-fold images normal or eager loading.                 |
+| `fallback`, `children`, `initials`      | Fallback order is custom content in `fallback` or `children`, explicit or derived initials, then the Material person icon. Give an explicit `initials` for a preferred monogram or `""` for the person icon.               |
+| `size`                                  | `xs`, `s`, `m`, `l`, `xl` at 24, 32, 40, 56, 80px with a 16px root font. Defaults to the group's size or `m`.                                                                                                              |
+| `shape`                                 | `round`, `square` (rounded corners), `cookie`, `sunny`. Defaults to the group's shape or `round`. Browsers without [CSS shape()](https://developer.chrome.com/blog/css-shape) use the round outline for Expressive shapes. |
+| `color`                                 | `primary` (default), `secondary`, `tertiary`, `neutral`. Each fallback uses a matched foreground and container.                                                                                                            |
+| `presence`                              | Optional `{ state, label? }` with `online`, `away`, `busy`, or `offline`. Presence uses distinct glyphs, paired colors, and an accessible description.                                                                     |
+| `decorative`                            | Suppresses the graphic's identity and presence when the same information is already visible nearby.                                                                                                                        |
+| `asChild`                               | Use a single link, native button, or ref-forwarding adapter as the host. Style, focus ring and minimum 48px target apply to the host. Put `type="button"` and `disabled` on a native button as needed.                     |
+
+#### Avatar Group props
+
+| Prop                                 | Behavior                                                                                                                                                                                                                            |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `children`                           | One keyed avatar element per member, in priority order. Arrays work directly.                                                                                                                                                       |
+| `layout`                             | `stack` (default) uses logical overlap and a surface-colored separator. `row` adds space between members and wraps.                                                                                                                 |
+| `size`, `shape`                      | Group defaults inherited by each Avatar through CSS. An Avatar's explicit variants take precedence.                                                                                                                                 |
+| `maxVisible`, `total`                | Show up to `maxVisible` identities (default 4), then add a counter for the remainder. `Infinity` shows every supplied avatar. `total` can include additional members from a server response. `maxVisible={0}` shows only the count. |
+| `locale`, `overflowLabel`            | Localize the digits with a BCP 47 locale. To localize the spoken label, supply text or `(count, formattedCount) => string`.                                                                                                         |
+| `overflowHref`, `renderOverflow`     | Link to the full member directory or render a custom control for a menu or dialog. With neither prop, the overflow is a passive count.                                                                                              |
+| `itemClassName`, `overflowClassName` | Style the identity and overflow list items. Give the list an `aria-label` or `aria-labelledby` when context needs it.                                                                                                               |
+
+For an overflow dialog, use the supplied visual and accessible label with the
+existing Material dialog. Put actions on a native button or link.
+
+```tsx
+<AvatarGroup
+  aria-label="Project collaborators"
+  maxVisible={3}
+  renderOverflow={({ label, visual, triggerClassName }) => (
+    <DialogTrigger asChild>
+      <button type="button" className={triggerClassName} aria-label={label}>
+        {visual}
+      </button>
+    </DialogTrigger>
+  )}
+>
+  {members.map((member) => (
+    <Avatar key={member.id} name={member.name} src={member.photo} />
+  ))}
+</AvatarGroup>
+```
+
+Render this group and the full member list's `DialogContent` inside the same
+`Dialog`. For an action, use a label that describes the destination or
+disclosure when the count alone is ambiguous.
+
+**Accessibility and rendering.** A passive Avatar has image semantics when
+named. Photo, initials, and presence glyphs are visual layers behind one
+accessible identity. Use `decorative` beside equivalent text, and put
+individual profile actions in a non-overlapping row. A slotted link or button
+keeps its native keyboard behavior. Presence stays outside the clipped photo
+and uses logical positioning in RTL. For critical presence, show the localized
+meaning in nearby text as well. The group uses a native list and renders
+visible members only. Links and text fallbacks work before hydration.
+[WAI image alternatives](https://www.w3.org/WAI/tutorials/images/decision-tree/)
+· [WAI target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+
+Both public entries are Server Component safe. The private image component
+reconciles cached, loading and failed image requests. The browser can request
+the photo directly from server HTML. The fallback is visible until the photo
+is ready after hydration, and remains visible if JavaScript is unavailable.
+Only pass event handlers from a client caller. The photo fade respects
+reduced motion.
+
+**Customization.** Apply these CSS custom properties on the root or a themed
+ancestor. For a stack on a tonal background, match the separator to its
+containing surface. Focus and forced-colors styling stay visible on native
+controls.
+
+| Prefix                    | Suffixes                                                                                                                                                                |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--md-comp-avatar-`       | `size`, `shape`, `clip-path`, `container-color`, `label-text-color`, `label-size`, `icon-size`, `presence-size`, `presence-outline-color`, `target-size`, `focus-color` |
+| `--md-comp-avatar-group-` | `overlap`, `gap`, `separator-width`, `separator-color`, `overflow-color`, `overflow-text-color`                                                                         |
+
 ## Usage
 
 ```tsx
@@ -4450,6 +4580,15 @@ breakpoints and morphs are CSS (no hydration flash); before hydration a
 collapsed rail is complete and an expanded one uses the 220dp minimum width.
 
 ## For AI agents
+
+- **Avatar family** uses `@chatool/ui/avatar` and `@chatool/ui/avatar-group`.
+  Both roots are Server Components. Only the private `avatar-photo` entry
+  handles image lifecycle on the client. Supply `name` for standalone identity
+  or `decorative` beside equivalent text. Use `asChild` with a native control
+  and `layout="row"` for independent profile actions. Avatar Group inherits size
+  and shape in CSS, counts undisplayed identities with `maxVisible` and `total`,
+  and composes links or dialogs through its overflow props. Use the
+  `--md-comp-avatar-*` and `--md-comp-avatar-group-*` tokens for customization.
 
 - **`ImageList` / `ImageListItem`** (`@chatool/ui/image-list`, Server Components)
   compose native image galleries. The variants are `standard`, `quilted`,
