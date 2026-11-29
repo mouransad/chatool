@@ -99,6 +99,7 @@ import Badge from "@chatool/ui/badge";
 import Avatar from "@chatool/ui/avatar";
 import AvatarGroup from "@chatool/ui/avatar-group";
 import avatarPortrait from "../../demo-assets/avatar-portrait.webp";
+import Accordion, { AccordionItem } from "@chatool/ui/accordion";
 import List, {
   ListDivider,
   ListItem,
@@ -1664,6 +1665,53 @@ export default async function Home({
       >
         <SnackbarGlobal />
         <SnackbarContained />
+      </Section>
+
+      <Section
+        title="Accordion — segmented"
+        hint="Independent panels with an optional description, icon, and landmark."
+      >
+        <Accordion className="max-w-md w-full" defaultValue={["notifications"]}>
+          <AccordionItem
+            value="notifications"
+            label="Notifications"
+            supportingText="Choose which updates reach you"
+            leading={<NotificationsOutlined />}
+            region
+          >
+            <Switch label="Product announcements" defaultChecked />
+          </AccordionItem>
+          <AccordionItem
+            value="email"
+            label="Email preferences"
+            leading={<MailOutlined />}
+            lazy
+          >
+            <Checkbox label="Send a weekly digest" />
+          </AccordionItem>
+          <AccordionItem value="advanced" label="Advanced settings" disabled>
+            These settings are managed by your workspace.
+          </AccordionItem>
+        </Accordion>
+      </Section>
+
+      <Section
+        title="Accordion — standard"
+        hint="A single expanded panel with flush rows and subtle dividers."
+      >
+        <Accordion
+          className="max-w-md w-full"
+          variant="standard"
+          type="single"
+          defaultValue="format"
+        >
+          <AccordionItem value="format" label="Export format">
+            Choose PDF for sharing or CSV for editing in a spreadsheet.
+          </AccordionItem>
+          <AccordionItem value="schedule" label="Export schedule">
+            Exports can run once or follow a recurring schedule.
+          </AccordionItem>
+        </Accordion>
       </Section>
 
       {/* @chatool/ui/list — MD3 Expressive lists */}

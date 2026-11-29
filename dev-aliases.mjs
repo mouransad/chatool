@@ -119,6 +119,7 @@ export const sourceAliases = {
     "snackbar",
     "index.tsx",
   ),
+  "@chatool/ui/accordion": pkg("ui", "src", "lists", "accordion", "index.tsx"),
   "@chatool/ui/list": pkg("ui", "src", "lists", "list", "index.tsx"),
   "@chatool/ui/tree-view": pkg("ui", "src", "lists", "tree-view", "index.tsx"),
   "@chatool/ui/menu": pkg("ui", "src", "menus", "menu", "index.tsx"),

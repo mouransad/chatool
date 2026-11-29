@@ -94,6 +94,7 @@ export default defineChatoolConfig({
     // and `ListDivider` are Server Components, and `List` is a server wrapper
     // over the `list-root` client island (internal entry below), so a static
     // list renders in an RSC with no client code beyond the ripple.
+    accordion: "src/lists/accordion/index.tsx",
     list: "src/lists/list/index.tsx",
     "tree-view": "src/lists/tree-view/index.tsx",
     // The menu family (`src/menus/`). `./menu` is a client component (it is

@@ -61,6 +61,7 @@ its only client part is the press ripple, a separate island (see
 | `@chatool/ui/chip-set`          | `ChipSet` (also `default`), `chipSetVariants`; types `ChipSetProps`, `ChipSetSelectionMode`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `@chatool/ui/tabs`              | `Tabs` (also `default`) + `TabList`, `Tab`, `TabPanels`, `TabPanel`; `tabsVariants`, `tabListVariants`, `tabScrollerVariants`, `tabScrollButtonVariants`, `tabVariants`, `tabContentVariants`, `tabIconVariants`, `tabLabelVariants`, `tabIndicatorVariants`, `tabPanelsVariants`, `tabPanelVariants`; types `TabsProps`, `TabListProps`, `TabProps`, `TabPanelsProps`, `TabPanelProps`, `TabBadge`, `TabsVariant`, `TabsLayout`, `TabsAlignment`, `TabsIconPosition`, `TabsIndicatorMotion`, `TabsActivationMode`, `TabsChangeReason`, `TabsChangeDetails`, `TabPanelsTransition`, `TabListClassNames`, `TabClassNames`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `@chatool/ui/snackbar`          | `Snackbar` (also `default`) + `SnackbarHost`, `SnackbarAction`, `SnackbarDismissAction`; `snackbar()` (global imperative API: `.update`, `.dismiss`, `.clear`, `.promise`, `.queue`), `createSnackbarQueue`, `useSnackbar`; `snackbarVariants`, `snackbarHostVariants`; types `SnackbarProps`, `SnackbarHostProps`, `SnackbarActionProps`, `SnackbarDismissActionProps`, `SnackbarOptions`, `SnackbarData`, `SnackbarHandle`, `SnackbarQueue`, `SnackbarQueueState`, `SnackbarFunction`, `SnackbarDuration`, `SnackbarCloseReason`, `SnackbarStrategy`, `SnackbarSwipeDirection`, `SnackbarPoliteness`, `SnackbarAnchor`, `SnackbarPromiseMessages`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `@chatool/ui/accordion`         | `Accordion` (also `default`), `AccordionItem`, `accordionVariants`; types `AccordionProps`, `AccordionItemProps`, `AccordionHeadingLevel`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `@chatool/ui/list`              | `List` (also `default`) + `ListItem`, `ListItemExpandable`, `ListItemIcon`, `ListItemAvatar`, `ListItemImage`, `ListItemVideo`, `ListItemDragHandle`, `ListDivider`; `listVariants`, `listItemVariants`, `listItemIconVariants`, `listItemAvatarVariants`, `listItemImageVariants`, `listItemVideoVariants`, `listItemDragHandleVariants`; types `ListProps`, `ListItemProps`, `ListItemContentProps`, `ListItemClassNames`, `ListItemExpandableProps`, `ListItemIconProps`, `ListItemAvatarProps`, `ListItemImageProps`, `ListItemVideoProps`, `ListItemDragHandleProps`, `ListDividerProps`, `ListVariant`, `ListDensity`, `ListSelectionMode`, `ListNavigation`, `ListItemControlPosition`, `ListItemAlign`, `ListReorderEvent`, `ListReorderAnnouncements`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `@chatool/ui/image-list`        | `ImageList` (also `default`) + `ImageListItem`, `imageListVariants`, `imageListItemVariants`; types `ImageListProps`, `ImageListItemProps`, `ImageListColumns`, `ImageListCaptionPlacement`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `@chatool/ui/tree-view`         | `TreeView` (also `default`), `treeViewVariants` and types `TreeViewProps`, `TreeViewItem`, `TreeViewClassNames`, `TreeViewRenderState`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -1300,6 +1301,93 @@ element. Colors follow the active Material light or dark scheme.
 | Shapes   | `inner-shape`, `outer-shape`, `hover-shape`, `active-shape`                                                                                                                                                                   |
 | Color    | `container-color`, `label-color`, `supporting-text-color`, `selected-container-color`, `selected-label-color`, `disclosure-color`, `expanded-disclosure-color`, `focus-color`, `guide-color`, `disabled-opacity` (percentage) |
 | Motion   | `spatial-duration`, `spatial-easing`, `effects-duration`, `effects-easing`                                                                                                                                                    |
+
+### Accordion (`@chatool/ui/accordion`)
+
+Use an accordion to reveal related, independently headed sections in place.
+The default **segmented** style adapts Material 3 Expressive's grouped corners,
+2dp gaps, and rounded disclosure indicator. The **standard** style uses flush
+rows with subtle dividers. Both use the Material expanded-list surface and
+indicator roles, 56dp single-line or 72dp two-line minimum trigger heights, and
+the Expressive fast spatial spring for expansion, shape, and rotation. Panel
+padding and support for arbitrary panel content are Chatool design choices.
+[Material 3 Lists](https://m3.material.io/components/lists/overview)
+· [Expanded-list tokens](https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ExpandedListTokens.kt)
+· [Material motion](https://m3.material.io/styles/motion/overview/how-it-works)
+
+```tsx
+import Accordion, { AccordionItem } from "@chatool/ui/accordion";
+
+<Accordion defaultValue={["delivery"]} headingLevel={3}>
+  <AccordionItem
+    value="delivery"
+    label="Delivery"
+    supportingText="Times and shipping options"
+  >
+    Standard orders ship within two business days.
+  </AccordionItem>
+  <AccordionItem value="returns" label="Returns">
+    Start a return within 30 days of delivery.
+  </AccordionItem>
+</Accordion>;
+```
+
+| Root prop               | Behavior                                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variant`               | `"segmented"` (default) or `"standard"`.                                                                                                    |
+| `type`                  | `"multiple"` (default) for independent panels, or `"single"` to show at most one panel at a time.                                           |
+| `value`, `defaultValue` | Controlled or initial open items. Use a string array in multiple mode, or a string or `null` in single mode.                                |
+| `onValueChange`         | Receives the next array in multiple mode, or a string or `null` in single mode.                                                             |
+| `collapsible`           | In single mode, defaults to `true`. Set to `false` to lock the current panel open. Provide an initial value if one panel should start open. |
+| `headingLevel`          | Default native heading level for the items, from 1 to 6. Defaults to 3.                                                                     |
+| `asChild`               | Compose the root with a single child element, such as a labelled `section`.                                                                 |
+
+| Item prop                     | Behavior                                                                                                                                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`, `label`              | Stable unique value within a group and visible trigger name.                                                                                       |
+| `supportingText`, `leading`   | Optional text below the label and decorative leading content.                                                                                      |
+| `trailingAction`, `indicator` | Independent control beside the heading and optional decorative replacement for the chevron.                                                        |
+| `disabled`, `headingLevel`    | Disable the trigger or override the heading level for the item.                                                                                    |
+| `region`                      | Add a named landmark for a substantial or nested panel.                                                                                            |
+| `lazy`                        | Mount children on first expansion and preserve them on subsequent closes.                                                                          |
+| `triggerProps`, `panelProps`  | Customize the native button and panel, including their IDs and classes. Calling `preventDefault()` from `triggerProps.onClick` cancels the toggle. |
+
+#### Accessibility and rendering
+
+- Each native heading contains one button. **Enter** and **Space** toggle its
+  panel. **Tab** and **Shift+Tab** follow the document order through the expanded
+  content. `aria-expanded` and `aria-controls` link each trigger to its panel.
+  An open, non-collapsible trigger remains focusable and exposes `aria-disabled`.
+  [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+- Give the trigger a short, descriptive label. Keep interactive controls inside
+  the panel or in `trailingAction`. Use `region` sparingly when many panels can
+  open simultaneously. Focus returns to the trigger when its panel closes while
+  focus is inside. The component supports RTL, reduced motion, and forced colors.
+- Collapsed panels are inert. Their children stay mounted by default, preserving
+  input values across toggles. Mounted form controls still participate in form
+  submission and validation. For a form split across panels, open the panel
+  containing a validation error before moving focus to the field.
+- Use the default multiple mode when readers need to compare answers or revisit
+  form sections. Use single mode when the task calls for viewing one section at a
+  time. Keep information everyone needs visible on the page.
+  [HTML grouping guidance](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element)
+  · [Nielsen Norman Group accordion usability research](https://www.nngroup.com/articles/accordions-on-desktop/)
+- Accordion is a Client Component with server-rendered initial markup. Render
+  it from an App Router Server Component with static props and server-rendered
+  children. Supply controlled state and event handlers from a Client Component.
+
+#### Customization
+
+Set these suffixes on `--md-comp-accordion-*` on the root or an ancestor. The
+root, item, trigger, and panel also accept `className`.
+
+| Part      | Token suffixes                                                                                                             |
+| --------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Container | `container-color`, `expanded-container-color`, `divider-color`, `container-shape`, `inner-shape`, `gap`                    |
+| Trigger   | `label-color`, `supporting-color`, `state-layer-color`, `focus-color`, `inline-space`, `trigger-height`, `two-line-height` |
+| Indicator | `indicator-color`, `expanded-indicator-color`, `indicator-icon-color`                                                      |
+| Panel     | `panel-color`, `panel-inline-space`, `panel-top-space`, `panel-bottom-space`                                               |
+| Motion    | `spatial-easing`, `spatial-duration`                                                                                       |
 
 ### List (`@chatool/ui/list`)
 
@@ -4580,6 +4668,12 @@ breakpoints and morphs are CSS (no hydration flash); before hydration a
 collapsed rail is complete and an expanded one uses the 220dp minimum width.
 
 ## For AI agents
+
+- Use `@chatool/ui/accordion` for grouped disclosures with native heading
+  buttons and Material 3 Expressive standard or segmented styling. Compose
+  `AccordionItem` children with unique values. Multiple mode takes array
+  values. Single mode takes a string or `null`. Choose the heading level for the
+  page hierarchy and put persistent controls in `trailingAction`.
 
 - **Avatar family** uses `@chatool/ui/avatar` and `@chatool/ui/avatar-group`.
   Both roots are Server Components. Only the private `avatar-photo` entry

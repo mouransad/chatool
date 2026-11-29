@@ -261,6 +261,16 @@
         "default": "./dist/snackbar.cjs"
       }
     },
+    "./accordion": {
+      "import": {
+        "types": "./dist/accordion.d.mts",
+        "default": "./dist/accordion.mjs"
+      },
+      "require": {
+        "types": "./dist/accordion.d.cts",
+        "default": "./dist/accordion.cjs"
+      }
+    },
     "./list": {
       "import": {
         "types": "./dist/list.d.mts",

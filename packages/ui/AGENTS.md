@@ -498,6 +498,12 @@ Human docs: [docs/packages/ui.md](../../docs/packages/ui.md).
   focus to a visible ancestor when controlled updates hide the focused item.
   The Expressive List springs and Material tokens style the rows. Keep slots
   noninteractive and stable item IDs unique across the whole tree.
+- **Accordion** (`./accordion`, `src/lists/accordion/`) ships `Accordion`
+  (default) and `AccordionItem` with standard and segmented Expressive
+  expanded-list styling. The client barrel owns single or multiple expansion
+  state. Native heading buttons follow the APG Accordion pattern. Collapsed
+  panel content is inert and keeps its state. Reuse the list family's motion
+  tokens and the button ripple, and keep independent actions beside the heading.
 - **List family lives in `src/lists/`.** Published subpath: `./list` (source
   `src/lists/list/`), shipping `List` (default) + `ListItem`,
   `ListItemExpandable`, `ListItemIcon`, `ListItemAvatar`, `ListItemImage`,
